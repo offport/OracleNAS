@@ -1,0 +1,8 @@
+version: "1.0"
+type: route
+data:
+  url: "/services/tailscale"
+  title: _("Tailscale")
+  editing: true
+  notificationTitle: _("Saved the Tailscale settings.")
+  component: omv-services-tailscale-form-page

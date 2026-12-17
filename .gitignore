@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+tests/viewer/samples/
+tests/viewer/shots/
+tests/interface/_bridge.py
+*.log
+tests/interface/after/

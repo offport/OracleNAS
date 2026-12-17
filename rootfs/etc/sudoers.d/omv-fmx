@@ -1,0 +1,3 @@
+# FileManagerX: the WebGUI may run the ticket-gated download helper.
+Defaults!/usr/local/lib/omv-fmx/fmx-send !use_pty, !syslog, !pam_session
+openmediavault-webgui ALL=(root) NOPASSWD: /usr/local/lib/omv-fmx/fmx-send

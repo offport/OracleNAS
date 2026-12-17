@@ -1,0 +1,7 @@
+[Unit]
+Description=Oracle storage recorder (one reading)
+[Service]
+Type=oneshot
+ExecStart=/usr/local/lib/oracle/storage-sample
+Nice=19
+IOSchedulingClass=idle

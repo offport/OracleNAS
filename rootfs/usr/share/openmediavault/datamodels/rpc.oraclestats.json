@@ -1,0 +1,10 @@
+[{
+	"type": "rpc",
+	"id": "rpc.oraclestats.get",
+	"params": {
+		"type": "object",
+		"properties": {
+			"range": { "type": "integer", "minimum": 60, "maximum": 604800, "required": true }
+		}
+	}
+}]

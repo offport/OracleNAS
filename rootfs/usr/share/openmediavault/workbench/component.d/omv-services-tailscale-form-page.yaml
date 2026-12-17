@@ -1,0 +1,103 @@
+version: "1.0"
+type: component
+data:
+  name: omv-services-tailscale-form-page
+  type: formPage
+  config:
+    request:
+      service: OracleTailscale
+      get:
+        method: getSettings
+      post:
+        method: setSettings
+    fields:
+      - type: textInput
+        name: state
+        label: _("Status")
+        disabled: true
+        submitValue: false
+      - type: textInput
+        name: authurl
+        label: _("Sign-in address")
+        hint: _("Shown while Tailscale waits for you. Open it in a browser where you are signed in to Tailscale, approve this NAS, then reload this page.")
+        disabled: true
+        submitValue: false
+        hasCopyToClipboardButton: true
+      - type: textInput
+        name: ip
+        label: _("Tailscale address")
+        disabled: true
+        submitValue: false
+        hasCopyToClipboardButton: true
+      - type: textInput
+        name: dnsname
+        label: _("Tailscale name")
+        disabled: true
+        submitValue: false
+        hasCopyToClipboardButton: true
+      - type: textInput
+        name: weburl
+        label: _("Web address with trusted certificate")
+        hint: _("Open the NAS with this address from any device on your Tailscale network. No certificate warning.")
+        disabled: true
+        submitValue: false
+        hasCopyToClipboardButton: true
+      - type: divider
+        title: _("Connection")
+      - type: checkbox
+        name: enable
+        label: _("Enabled")
+        hint: _("Connect this NAS to your Tailscale network. Off disconnects it; the sign-in is kept.")
+        value: false
+      - type: textInput
+        name: hostname
+        label: _("Name in Tailscale")
+        hint: _("Small letters, digits and hyphens.")
+        value: "oracle"
+        validators:
+          required: true
+          maxLength: 63
+      - type: checkbox
+        name: acceptdns
+        label: _("Use Tailscale DNS")
+        hint: _("Let Tailscale set the name servers of this NAS. Leave off unless you need the NAS itself to look up Tailscale names.")
+        value: false
+      - type: checkbox
+        name: acceptroutes
+        label: _("Accept routes from other devices")
+        value: false
+      - type: checkbox
+        name: exitnode
+        label: _("Offer this NAS as an exit node")
+        hint: _("Other devices could send their internet traffic through this NAS. It must also be approved in the Tailscale admin console.")
+        value: false
+      - type: divider
+        title: _("What answers over Tailscale")
+      - type: checkbox
+        name: allowweb
+        label: _("Web interface and File Explorer")
+        value: true
+      - type: checkbox
+        name: trustedcert
+        label: _("Trusted certificate on the Tailscale name")
+        hint: _("Tailscale obtains and renews a real certificate for the Tailscale name, so browsers show no warning there. Needs HTTPS certificates switched on in the Tailscale admin console. The Tailscale name becomes visible in public certificate records.")
+        value: true
+      - type: checkbox
+        name: allowsmb
+        label: _("File shares (SMB)")
+        value: true
+      - type: checkbox
+        name: allowssh
+        label: _("SSH")
+        value: false
+      - type: checkbox
+        name: ssh
+        label: _("Tailscale SSH")
+        hint: _("Tailscale signs devices in to SSH by its own rules, without the password or key of the NAS. Leave off unless you set up SSH rules in Tailscale.")
+        value: false
+    buttons:
+      - template: submit
+      - text: _("Reload")
+        execute:
+          type: url
+          url: "/reload"

@@ -1,0 +1,7 @@
+# These files are copied onto a Linux system: keep Unix line endings on every checkout.
+* text=auto eol=lf
+*.png binary
+*.woff2 binary
+*.bcmap binary
+*.pfb binary
+*.ttf binary

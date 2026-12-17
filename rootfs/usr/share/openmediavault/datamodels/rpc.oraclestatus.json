@@ -1,0 +1,10 @@
+[{
+	"type": "rpc",
+	"id": "rpc.oraclestatus.storage",
+	"params": {
+		"type": "object",
+		"properties": {
+			"range": { "type": "integer", "minimum": 3600, "maximum": 7776000, "required": true }
+		}
+	}
+}]

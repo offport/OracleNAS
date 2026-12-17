@@ -1,0 +1,8 @@
+[Unit]
+Description=Oracle storage recorder, once an hour
+[Timer]
+OnBootSec=4min
+OnCalendar=hourly
+AccuracySec=1min
+[Install]
+WantedBy=timers.target

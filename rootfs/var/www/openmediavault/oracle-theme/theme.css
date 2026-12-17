@@ -1,0 +1,1345 @@
+/* oracle look for the openmediavault web interface. Loaded on top of the stock stylesheet;
+   no stock file is changed. Remove the nginx include to get the stock look back. */
+
+/* ---------- name and logo ---------- */
+.omv-navigation-bar mat-toolbar.header .logo {
+  -webkit-mask-image: url(/oracle-theme/logo.svg) !important; mask-image: url(/oracle-theme/logo.svg) !important;
+  -webkit-mask-size: auto 30px !important; mask-size: auto 30px !important;
+  background-color: #c9cacd !important; width: 80px !important; flex: none;
+}
+html:not(.oracle-dark) .omv-navigation-bar mat-toolbar.header .logo { background-color: #55585c !important; }
+.omv-navigation-bar mat-toolbar.header { gap: 12px; }
+.omv-navigation-bar mat-toolbar.header::after {
+  content: var(--oracle-name, "NAS"); font: 600 15px/1 var(--or-font, Inter, Roboto, sans-serif); letter-spacing: .22em;
+  text-transform: uppercase; color: var(--mat-sys-on-surface); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+/* any other place the stock logo is drawn (about page, dialogs) */
+img.logo, omv-about-page .logo, .logo:not(mat-toolbar .logo) { content: url(/oracle-theme/logo.svg) !important; max-height: 72px; }
+/* the top bar loses its blue line */
+mat-toolbar.omv-top-bar, omv-top-bar mat-toolbar { border-bottom: 1px solid var(--mat-sys-outline-variant) !important; box-shadow: none !important; }
+omv-top-bar .hostname { letter-spacing: .04em; color: var(--mat-sys-on-surface-variant); }
+
+/* ---------- login and the other full-screen pages: no photo ---------- */
+omv-background-image-layout .background { background-image: none !important; background-color: var(--orl-bg, #070708) !important; }
+omv-login-page omv-green-rain canvas { visibility: hidden; }
+#oracle-rain { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+omv-login-page .omv-position-absolute, omv-login-page .content { z-index: 1; position: relative; }
+omv-login-page .omv-position-absolute { position: absolute; }
+omv-login-page mat-toolbar .logo { display: none !important; }
+omv-login-page mat-toolbar { background: transparent !important; }
+omv-login-page mat-card {
+  width: min(340px, calc(100vw - 32px)); border-radius: 6px !important; box-shadow: none !important;
+  background: color-mix(in srgb, var(--orl-panel, #131416) 93%, transparent) !important; border: 1px solid var(--orl-line, #34363b) !important; color: var(--orl-ink, #e4e5e7) !important;
+  padding: 148px 12px 10px !important; position: relative;
+  --mat-sys-on-surface: var(--orl-ink, #e4e5e7); --mat-sys-on-surface-variant: var(--orl-dim, #b9bbbf); --mat-sys-primary: var(--orl-ink, #c9cacd); --mat-sys-on-primary: var(--orl-on-accent, #1c1d1f);
+  --mat-sys-surface-variant: var(--orl-field, #1b1d20); --mat-sys-outline: var(--orl-dim, #85888d); --mat-sys-surface-container-highest: var(--orl-field, #1b1d20);
+}
+omv-login-page mat-card::before {
+  content: ""; position: absolute; top: 30px; left: 0; right: 0; height: 60px;
+  background: url(/oracle-theme/logo.svg) center / contain no-repeat;
+}
+omv-login-page mat-card mat-card-content::before {
+  content: var(--oracle-name, "NAS"); position: absolute; top: 106px; left: 0; right: 0; text-align: center;
+  font: 600 15px/1 Inter, Roboto, sans-serif; letter-spacing: .34em; text-indent: .34em; text-transform: uppercase; color: var(--orl-ink, #c9cacd);
+}
+omv-login-page mat-card button[type=submit], omv-login-page mat-card .mat-mdc-unelevated-button, omv-login-page mat-card .mdc-button {
+  border-radius: 4px !important; background: var(--orl-accent, #c9cacd) !important; color: var(--orl-on-accent, #1c1d1f) !important; min-width: 100%; letter-spacing: .08em;
+}
+omv-login-page mat-card omv-intuition-form-page-buttons, omv-login-page mat-card mat-card-actions { padding-left: 16px; padding-right: 16px; }
+
+/* ---------- calmer shapes ---------- */
+mat-card.mat-mdc-card { border-radius: 8px !important; box-shadow: none !important; border: 1px solid var(--mat-sys-outline-variant); }
+.omv-navigation-bar .mat-mdc-list-item { border-radius: 6px !important; }
+/* the page shown while the interface loads */
+.boot-loader { background: #0c0d0e !important; }
+html[data-oracle-theme] .boot-loader { background: var(--orl-bg, #0c0d0e) !important; }
+.boot-loader > * { visibility: hidden; }
+.boot-loader::after { content: ""; width: 150px; height: 60px; background: url(/oracle-theme/logo.svg) center / contain no-repeat; visibility: visible; position: absolute; animation: oracle-pulse 1.6s ease-in-out infinite; }
+@keyframes oracle-pulse { 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .boot-loader::after { animation: none; } }
+
+/* ---------- no donate button (About page and the welcome dialog) ---------- */
+form[action*="paypal.com"], input[src*="donate.gif"], img[src*="donate.gif"] { display: none !important; }
+
+/* ---------- About page: the project, not the product (text is added by theme.js) ---------- */
+omv-about-page.oracle-about-on > .omv-about-page { display: none !important; }
+#oracle-about { margin: 16px; padding: 28px 32px 30px; max-width: 980px; border: 1px solid var(--mat-sys-outline-variant); border-radius: 8px; background: var(--mat-sys-surface-container-low); color: var(--mat-sys-on-surface); }
+#oracle-about .mark { width: 150px; height: 60px; background-color: var(--mat-sys-on-surface-variant); -webkit-mask: url(/oracle-theme/logo.svg) left center / contain no-repeat; mask: url(/oracle-theme/logo.svg) left center / contain no-repeat; }
+#oracle-about h1 { font: 600 20px/1.2 Inter, Roboto, sans-serif; letter-spacing: .22em; text-transform: uppercase; margin: 16px 0 4px; }
+#oracle-about .lead { color: var(--mat-sys-on-surface-variant); margin: 0 0 22px; max-width: 720px; }
+#oracle-about .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 26px 40px; }
+#oracle-about h2 { font: 600 12px/1 Inter, Roboto, sans-serif; letter-spacing: .18em; text-transform: uppercase; color: var(--mat-sys-on-surface-variant); margin: 0 0 10px; padding-bottom: 8px; border-bottom: 1px solid var(--mat-sys-outline-variant); }
+#oracle-about dl { margin: 0; display: grid; grid-template-columns: 118px 1fr; gap: 7px 14px; font-size: 14px; line-height: 1.45; }
+#oracle-about dt { color: var(--mat-sys-on-surface-variant); }
+#oracle-about dd { margin: 0; }
+#oracle-about .fine { margin: 24px 0 0; font-size: 12px; color: var(--mat-sys-outline); }
+
+/* ---------- theme chooser in the top bar, shared fonts ---------- */
+@font-face { font-family: "Rajdhani"; src: url(/fmx-fonts/rajdhani-500.woff2) format("woff2"); font-weight: 400 500; font-display: swap; }
+@font-face { font-family: "Rajdhani"; src: url(/fmx-fonts/rajdhani-600.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Rajdhani"; src: url(/fmx-fonts/rajdhani-700.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Share Tech Mono"; src: url(/fmx-fonts/share-tech-mono.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+#oracle-theme-sel {
+  font: 500 13px/1 var(--or-font, Inter, Roboto, sans-serif); color: var(--mat-sys-on-surface); background: var(--mat-sys-surface-container-high);
+  border: 1px solid var(--mat-sys-outline-variant); border-radius: 4px; height: 32px; padding: 0 6px; margin-right: 12px; max-width: 120px; cursor: pointer;
+}
+#oracle-theme-sel:focus-visible { outline: 2px solid var(--mat-sys-primary); outline-offset: 1px; }
+#oracle-theme-sel option { background: var(--mat-sys-surface-container-high); color: var(--mat-sys-on-surface); }
+html[data-oracle-theme] body { font-family: var(--or-font, inherit); }
+html:is([data-oracle-theme=blood], [data-oracle-theme=neo]) :is(mat-card.mat-mdc-card, .omv-navigation-bar .mat-mdc-list-item, #oracle-about, #oracle-theme-sel, omv-login-page mat-card) { border-radius: 0 !important; }
+/* the logo follows the theme's text colour, the top line its accent */
+html[data-oracle-theme] .omv-navigation-bar mat-toolbar.header .logo { background-color: var(--mat-sys-on-surface) !important; }
+omv-login-page mat-card::before { background: var(--orl-ink, #c9cacd) !important; -webkit-mask: url(/oracle-theme/logo.svg) center / contain no-repeat; mask: url(/oracle-theme/logo.svg) center / contain no-repeat; }
+.boot-loader::after { background: var(--orl-ink, #c9cacd) !important; -webkit-mask: url(/oracle-theme/logo.svg) center / contain no-repeat; mask: url(/oracle-theme/logo.svg) center / contain no-repeat; }
+
+/* ================= second pass (2026-12-16): square boxes, Computer-style panels and metrics ================= */
+html, body {
+  --mat-sys-corner-extra-small: 0px; --mat-sys-corner-extra-small-top: 0px; --mat-sys-corner-small: 0px; --mat-sys-corner-medium: 0px;
+  --mat-sys-corner-large: 0px; --mat-sys-corner-large-top: 0px; --mat-sys-corner-large-start: 0px; --mat-sys-corner-large-end: 0px;
+  --mat-sys-corner-extra-large: 0px; --mat-sys-corner-extra-large-top: 0px;
+}
+mat-card.mat-mdc-card, .omv-rounded, .mdc-button, .mat-mdc-button-base:not(.mat-mdc-icon-button):not(.mat-mdc-fab):not(.mat-mdc-mini-fab),
+.mat-mdc-form-field .mdc-text-field, .mat-mdc-menu-panel, .mat-mdc-dialog-surface, .mat-mdc-select-panel, .mat-mdc-autocomplete-panel,
+.mdc-snackbar__surface, .mat-mdc-tooltip-surface, .mat-mdc-chip, .mdc-evolution-chip, .mat-mdc-standard-chip, .omv-navigation-bar .mat-mdc-list-item,
+.omv-progress-bar, .omv-progress-bar-fill, #oracle-about, #oracle-theme-sel, omv-login-page mat-card, omv-login-page mat-card button,
+.mat-mdc-button-persistent-ripple, .mat-mdc-focus-indicator::before, .mdc-list-item::before, .datatable-body-row, .mat-mdc-paginator .mat-mdc-select-trigger {
+  border-radius: 0 !important;
+}
+.mat-mdc-button-base:not(.mat-mdc-icon-button) .mat-mdc-button-persistent-ripple, .mat-mdc-button-base:not(.mat-mdc-icon-button) .mat-ripple { border-radius: 0 !important; }
+
+/* login: no icons inside the fields */
+omv-login-page .mat-mdc-form-field-icon-prefix, omv-login-page .mat-mdc-form-field-icon-suffix { display: none !important; }
+omv-login-page .mat-mdc-text-field-wrapper { padding-left: 14px !important; padding-right: 14px !important; }
+
+/* panels: a thin header strip with the name, like the Computer project */
+omv-dashboard-widget mat-card.mat-mdc-card { background: var(--mat-sys-surface-container-low) !important; }
+omv-dashboard-widget mat-card-header {
+  padding: 0 12px !important; min-height: 32px; height: 32px; align-items: center; border-bottom: 1px solid var(--mat-sys-outline-variant);
+}
+omv-dashboard-widget mat-card-title, #oracle-metrics .pname {
+  font: 600 12.5px/1 var(--or-font, Inter, Roboto, sans-serif) !important; letter-spacing: .14em !important; text-transform: uppercase;
+  color: var(--mat-sys-primary) !important; margin: 0 !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+omv-dashboard-widget mat-card-content { padding: 12px 14px !important; }
+omv-dashboard-widget mat-card-content:first-child { padding-top: 12px !important; }
+/* tiles: outlined, with a status edge, not filled blocks */
+omv-dashboard-widget-grid .widget-content .item {
+  background: transparent !important; color: var(--mat-sys-on-surface) !important; text-align: left !important;
+  border: 1px solid var(--mat-sys-outline-variant); border-left: 3px solid var(--mat-sys-outline); padding: 7px 10px !important; font-size: 13px;
+}
+omv-dashboard-widget-grid .widget-content .item[class*="success"] { border-left-color: var(--mat-sys-primary) !important; }
+omv-dashboard-widget-grid .widget-content .item[class*="error"], omv-dashboard-widget-grid .widget-content .item[class*="danger"] { border-left-color: #ff6b6b; }
+omv-dashboard-widget-grid .widget-content .item[class*="warning"] { border-left-color: #ffb648; }
+omv-dashboard-widget-grid .widget-content .item .content { text-align: left; }
+omv-dashboard-widget .omv-grid-cell-title { font-weight: 500 !important; font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--mat-sys-on-surface-variant); }
+omv-dashboard-widget-filesystems-status .item { border-left: 0 !important; padding-left: 0 !important; }
+omv-dashboard-widget .omv-progress-bar { height: 10px !important; background: var(--mat-sys-surface-container-high) !important; border: 1px solid var(--mat-sys-outline-variant); }
+omv-dashboard-widget .omv-progress-bar-text { display: none !important; }
+omv-dashboard-widget .omv-progress-bar-fill { background: var(--mat-sys-primary) !important; height: 100% !important; }
+
+/* metrics panel (built by theme.js); the stock dial widgets are hidden only while it is shown */
+html.oracle-metrics-on .widgets-container > div:has(omv-dashboard-widget-chart) { display: none !important; }
+#oracle-metrics { margin: 0 0 12px; border: 1px solid var(--mat-sys-outline-variant); background: var(--mat-sys-surface-container-low); color: var(--mat-sys-on-surface); }
+#oracle-metrics .ph { display: flex; align-items: center; gap: 12px; height: 32px; padding: 0 12px; border-bottom: 1px solid var(--mat-sys-outline-variant); }
+#oracle-metrics .phost { color: var(--mat-sys-on-surface-variant); font: 12px/1 var(--or-mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1; min-width: 0; }
+#oracle-metrics .wmain { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 4px 40px; padding: 12px 14px 14px; }
+#oracle-metrics .grow-row { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
+#oracle-metrics .glab { width: 48px; flex: none; color: var(--mat-sys-on-surface-variant); font: 600 12px/1 var(--or-mono); letter-spacing: .06em; }
+#oracle-metrics .gauge { flex: 1; height: 8px; background: var(--mat-sys-surface-container-high); border: 1px solid var(--mat-sys-outline-variant); }
+#oracle-metrics .gauge i { display: block; height: 100%; width: 0; background: var(--mat-sys-primary); transition: width .4s ease; }
+#oracle-metrics .gauge i.warn { background: #ffb648; } #oracle-metrics .gauge i.crit { background: #ff6b6b; }
+#oracle-metrics .gval { width: 52px; text-align: right; font: 600 14px/1 var(--or-mono); }
+#oracle-metrics .gsub { margin: 3px 0 0 58px; color: var(--mat-sys-on-surface-variant); font: 12px/1.3 var(--or-mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html, body { --or-mono: "Share Tech Mono", "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace; }
+@media (prefers-reduced-motion: reduce) { #oracle-metrics .gauge i { transition: none; } }
+/* the stock history graph is a white picture: turn it dark in the dark looks */
+body.omv-dark-theme omv-dashboard-widget-rrd img, html:is([data-oracle-theme=signal], [data-oracle-theme=blood], [data-oracle-theme=neo]) omv-dashboard-widget-rrd img { filter: invert(.9) hue-rotate(180deg) contrast(.9); }
+omv-dashboard-widget-rrd img { max-width: 100%; height: auto; }
+omv-login-page mat-card button[type=submit], omv-login-page mat-card .mdc-button { width: 100%; height: 44px; }
+
+/* ================= phones (2026-12-16) ================= */
+#oracle-metrics .wmain { grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr)); }
+#oracle-metrics .wmain > div, #oracle-metrics .gauge { min-width: 0; }
+omv-breadcrumb nav { overflow-x: auto; scrollbar-width: none; white-space: nowrap; }
+omv-breadcrumb nav a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 2px; flex: none; }
+@media (max-width: 700px), (pointer: coarse) {
+  #oracle-theme-sel { height: 40px; font-size: 14px; }
+}
+@media (max-width: 700px) {
+  /* top bar: the name of the NAS is in the drawer; keep the bar to buttons that fit */
+  omv-top-bar .hostname, omv-top-bar mat-divider { display: none !important; }
+  omv-top-bar mat-toolbar { padding: 0 6px !important; }
+  #oracle-theme-sel { margin-right: 4px; max-width: 108px; }
+  /* more room for the content */
+  mat-card.omv-m, omv-intuition-datatable-page > mat-card, omv-intuition-form-page > mat-card { margin: 8px !important; }
+  omv-breadcrumb.omv-mx { margin-left: 8px !important; margin-right: 8px !important; }
+  .omv-dashboard-page-container { padding: 0 8px; }
+  #oracle-about { margin: 8px; padding: 20px 16px 22px; }
+  #oracle-about dl { grid-template-columns: 96px 1fr; }
+  /* tables: keep readable column widths and scroll sideways inside the card; tools stay in view and wrap */
+  omv-datatable { display: block; overflow-x: auto; container-type: inline-size; -webkit-overflow-scrolling: touch; }
+  omv-datatable > ngx-datatable { min-width: 720px; }
+  omv-datatable > .action-toolbar, omv-datatable datatable-footer .datatable-footer-inner { position: sticky; left: 0; width: 100cqw; }
+  omv-datatable > .action-toolbar mat-toolbar { flex-wrap: wrap; height: auto !important; min-height: 48px; padding: 4px !important; row-gap: 2px; }
+  omv-datatable > .action-toolbar omv-datatable-actions { flex-wrap: wrap; max-width: 100%; }
+  omv-datatable > .action-toolbar mat-form-field { flex: 1 1 140px; min-width: 0; width: auto !important; }
+  omv-datatable datatable-footer { overflow: visible !important; }
+  omv-datatable datatable-footer .datatable-footer-inner { flex-wrap: wrap; height: auto !important; row-gap: 4px; padding: 6px 4px; }
+  omv-datatable mat-paginator, omv-datatable .mat-mdc-paginator-container { max-width: 100%; flex-wrap: wrap; justify-content: flex-start !important; min-height: 0 !important; padding: 0 !important; }
+  /* dialogs and menus use the screen */
+  .cdk-overlay-pane.mat-mdc-dialog-panel { max-width: calc(100vw - 16px) !important; min-width: min(320px, calc(100vw - 16px)) !important; }
+  .mat-mdc-menu-panel { max-width: calc(100vw - 16px) !important; }
+  omv-login-page mat-card { padding-top: 136px !important; }
+}
+
+omv-breadcrumb nav a:first-child { min-width: 40px; justify-content: center; }
+@media (max-width: 700px) {
+  omv-datatable > .action-toolbar mat-form-field { flex: 1 1 120px; width: 0 !important; min-width: 120px; }
+  omv-datatable > .action-toolbar mat-toolbar > .omv-flex-1 { display: none; }
+  omv-datatable > .action-toolbar omv-datatable-actions { flex: 1 1 100%; }
+}
+/* Blood: the deep red carries white button text, but as small title text on black it needs to be lighter */
+html[data-oracle-theme=blood] omv-dashboard-widget mat-card-title, html[data-oracle-theme=blood] #oracle-metrics .pname { color: #ff5c5c !important; }
+
+/* ---- dashboard, third pass: one rhythm for every tile ---- */
+#oracle-metrics { container-type: inline-size; }
+#oracle-metrics .wmain { grid-template-columns: 1fr; gap: 10px 36px; }
+@container (min-width: 560px) { #oracle-metrics .wmain { grid-template-columns: repeat(2, 1fr); } }
+@container (min-width: 1000px) { #oracle-metrics .wmain { grid-template-columns: repeat(4, 1fr); gap: 10px 28px; } }
+.widgets-container { column-gap: 12px !important; }
+.widgets-container > div { margin-bottom: 12px !important; break-inside: avoid; }
+omv-dashboard-widget .omv-dashboard-widget-container, omv-dashboard-widget mat-card.mat-mdc-card { margin: 0 !important; }
+omv-dashboard-widget .widget-content { padding: 0 !important; }
+omv-dashboard-widget-rrd img { width: 100%; display: block; }
+/* grid tiles: equal cells that fill the row */
+omv-dashboard-widget-grid .widget-content { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px !important; }
+omv-dashboard-widget-grid .widget-content .item { width: auto !important; margin: 0 !important; font-size: 14px; line-height: 1.5; }
+omv-dashboard-widget-filesystems-status .item-text { font-size: 14px; font-family: var(--or-mono); }
+omv-dashboard-widget-filesystems-status .item-subtext { font-size: 12.5px; color: var(--mat-sys-on-surface-variant); }
+/* label above value, everywhere the same */
+omv-dashboard-widget-system-information .widget-content { gap: 14px 16px !important; }
+omv-dashboard-widget-system-information .omv-h-2l { height: auto !important; min-height: 0 !important; font-size: 14.5px; line-height: 1.4; overflow-wrap: anywhere; }
+omv-dashboard-widget-value .widget-content { align-items: center; gap: 12px; }
+omv-dashboard-widget-value mat-icon { width: 26px !important; height: 26px !important; margin: 0 !important; color: var(--mat-sys-on-surface-variant); }
+omv-dashboard-widget-value mat-icon svg { width: 26px; height: 26px; }
+omv-dashboard-widget-value .omv-font-weight-bold { font-weight: 500 !important; font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--mat-sys-on-surface-variant); line-height: 1.5; }
+omv-dashboard-widget-value .omv-font-weight-bold + div { font-size: 15px; line-height: 1.4; }
+/* tables inside tiles: quiet header, readable rows */
+omv-dashboard-widget-datatable .datatable-header-cell { padding: 10px 10px !important; font-size: 11.5px !important; letter-spacing: .1em; text-transform: uppercase; color: var(--mat-sys-on-surface-variant) !important; }
+omv-dashboard-widget-datatable .datatable-body-cell { padding-left: 10px !important; padding-right: 10px !important; font-size: 14px !important; }
+
+html.oracle-norrd .widgets-container > div:has(omv-dashboard-widget-rrd) { display: none !important; }
+
+/* ---- dashboard, fourth pass: larger type (the owner found the third pass too small) ---- */
+omv-dashboard-widget mat-card-header, #oracle-metrics .ph { min-height: 40px !important; height: 40px !important; padding: 0 14px !important; }
+omv-dashboard-widget mat-card-title, #oracle-metrics .pname { font-size: 14.5px !important; }
+omv-dashboard-widget mat-card-content { padding: 14px 16px !important; }
+#oracle-metrics .phost { font-size: 14px; }
+#oracle-metrics .wmain { padding: 16px 16px 18px; gap: 14px 32px; }
+#oracle-metrics .grow-row { gap: 12px; margin-top: 0; }
+#oracle-metrics .glab { width: 64px; font-size: 14.5px; }
+#oracle-metrics .gauge { height: 14px; }
+#oracle-metrics .gval { width: 56px; font-size: 18px; }
+#oracle-metrics .gsub { margin: 6px 0 0 76px; font-size: 14px; }
+omv-dashboard-widget .omv-grid-cell-title, omv-dashboard-widget-value .omv-font-weight-bold { font-size: 13px !important; }
+omv-dashboard-widget-system-information .omv-h-2l, omv-dashboard-widget-value .omv-font-weight-bold + div { font-size: 17px !important; }
+omv-dashboard-widget-grid .widget-content { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+omv-dashboard-widget-grid .widget-content .item { font-size: 16px; padding: 10px 12px !important; }
+omv-dashboard-widget-filesystems-status .item-text { font-size: 16px; }
+omv-dashboard-widget-filesystems-status .item-subtext { font-size: 14px; }
+omv-dashboard-widget .omv-progress-bar { height: 14px !important; }
+omv-dashboard-widget-datatable .datatable-header-cell { font-size: 13px !important; }
+omv-dashboard-widget-datatable .datatable-body-cell { font-size: 16px !important; }
+omv-dashboard-widget-value mat-icon, omv-dashboard-widget-value mat-icon svg { width: 32px !important; height: 32px !important; }
+@media (max-width: 700px) { #oracle-metrics .glab { width: 58px; } #oracle-metrics .gsub { margin-left: 70px; } }
+omv-dashboard-widget-grid .widget-content .item .content, omv-dashboard-widget-grid .widget-content .item .content * { font-size: 16px !important; line-height: 1.5; }
+omv-dashboard-widget-grid .widget-content .item .content b, omv-dashboard-widget-grid .widget-content .item .content strong { font-weight: 600; }
+omv-dashboard-widget-filesystems-status .item-text { font-family: inherit; }
+
+/* ---- dashboard, fifth pass: history charts ---- */
+#oracle-metrics .wrange { display: flex; margin-left: auto; flex: none; }
+#oracle-metrics .wrange button { font: 600 13px/1 var(--or-mono); color: var(--mat-sys-on-surface-variant); background: transparent; border: 1px solid var(--mat-sys-outline-variant); border-left-width: 0; height: 28px; min-width: 46px; padding: 0 10px; cursor: pointer; }
+#oracle-metrics .wrange button:first-child { border-left-width: 1px; }
+#oracle-metrics .wrange button[aria-pressed=true] { background: var(--mat-sys-primary); color: var(--mat-sys-on-primary); border-color: var(--mat-sys-primary); }
+#oracle-metrics .wrange button:focus-visible { outline: 2px solid var(--mat-sys-primary); outline-offset: 2px; }
+#oracle-metrics .wcards { display: grid; grid-template-columns: 1fr; gap: 1px; background: var(--mat-sys-outline-variant); border-bottom: 1px solid var(--mat-sys-outline-variant); }
+@container (min-width: 820px) { #oracle-metrics .wcards { grid-template-columns: repeat(2, 1fr); } }
+#oracle-metrics .wcard { background: var(--mat-sys-surface-container-low); padding: 14px 16px 10px; min-width: 0; }
+#oracle-metrics .whead { display: flex; align-items: baseline; gap: 12px; }
+#oracle-metrics .wname { font: 600 13.5px/1 var(--or-font, Inter, Roboto, sans-serif); letter-spacing: .14em; text-transform: uppercase; color: var(--mat-sys-on-surface-variant); }
+#oracle-metrics .wnow { margin-left: auto; font: 600 26px/1 var(--or-mono); color: var(--mat-sys-on-surface); }
+#oracle-metrics .wsub { margin-top: 6px; min-height: 18px; font: 14px/1.3 var(--or-mono); color: var(--mat-sys-on-surface-variant); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#oracle-metrics .wlegend { display: flex; gap: 18px; margin-top: 6px; font: 13.5px/1 var(--or-font, Inter, Roboto, sans-serif); color: var(--mat-sys-on-surface); }
+#oracle-metrics .wkey { display: inline-flex; align-items: center; gap: 8px; }
+#oracle-metrics .wline { display: inline-block; width: 22px; height: 0; border-top: 2px solid var(--mat-sys-primary); }
+#oracle-metrics .wline.s1 { border-top: 2px dashed var(--mat-sys-on-surface-variant); }
+#oracle-metrics .wplot { position: relative; margin-top: 8px; }
+#oracle-metrics .wplot svg { display: block; width: 100%; touch-action: pan-y; }
+#oracle-metrics .wgrid { stroke: var(--mat-sys-outline-variant); stroke-width: 1; }
+#oracle-metrics .wax { fill: var(--mat-sys-on-surface-variant); font: 12.5px var(--or-mono); }
+#oracle-metrics .wser { fill: none; stroke: var(--mat-sys-primary); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+#oracle-metrics .wser.s1 { stroke: var(--mat-sys-on-surface-variant); stroke-dasharray: 5 4; }
+#oracle-metrics .warea { fill: var(--mat-sys-primary); opacity: .12; stroke: none; }
+#oracle-metrics .wdot { fill: var(--mat-sys-primary); stroke: var(--mat-sys-surface-container-low); stroke-width: 2; }
+#oracle-metrics .wdot.s1 { fill: var(--mat-sys-on-surface-variant); }
+#oracle-metrics .wcross { stroke: var(--mat-sys-on-surface-variant); stroke-width: 1; }
+#oracle-metrics .wtip { display: none; position: absolute; top: 4px; pointer-events: none; background: var(--mat-sys-surface-container-high); border: 1px solid var(--mat-sys-outline); color: var(--mat-sys-on-surface); padding: 6px 9px; font: 13.5px/1.45 var(--or-mono); white-space: nowrap; z-index: 2; }
+#oracle-metrics .wtip b { display: block; font-weight: 600; color: var(--mat-sys-on-surface-variant); }
+#oracle-metrics .wtip span { display: block; }
+#oracle-metrics .wmain { grid-template-columns: 1fr !important; }
+@container (min-width: 820px) { #oracle-metrics .wmain { grid-template-columns: repeat(2, 1fr) !important; } }
+@media (max-width: 700px) { #oracle-metrics .ph { height: auto !important; flex-wrap: wrap; padding: 8px 12px !important; row-gap: 8px; } #oracle-metrics .phost { flex-basis: 60%; } #oracle-metrics .wrange button { height: 40px; min-width: 52px; } #oracle-metrics .wnow { font-size: 22px; } }
+
+/* ---- dashboard: the three record panels (administrators only) ---- */
+#oracle-logs { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 0 0 12px; container-type: inline-size; }
+/* one panel per row (user, 2026-12-16): each record list gets the full width */
+#oracle-logs .lpanel { min-width: 0; border: 1px solid var(--mat-sys-outline-variant); background: var(--mat-sys-surface-container-low); color: var(--mat-sys-on-surface); display: flex; flex-direction: column; }
+#oracle-logs .ph { display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 8px 0 14px; border-bottom: 1px solid var(--mat-sys-outline-variant); flex: none; }
+#oracle-logs .pname { font: 600 14.5px/1 var(--or-font, Inter, Roboto, sans-serif); letter-spacing: .14em; text-transform: uppercase; color: var(--mat-sys-primary); white-space: nowrap; }
+html[data-oracle-theme=blood] #oracle-logs .pname { color: #ff5c5c; }
+#oracle-logs .lcount { flex: 1; min-width: 0; color: var(--mat-sys-on-surface-variant); font: 13.5px/1 var(--or-mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#oracle-logs .lexport { flex: none; height: 28px; padding: 0 10px; font: 600 13px/1 var(--or-mono); color: var(--mat-sys-on-surface); background: transparent; border: 1px solid var(--mat-sys-outline-variant); cursor: pointer; }
+#oracle-logs .lexport:hover { background: var(--mat-sys-surface-container-high); }
+#oracle-logs .lexport:focus-visible, #oracle-logs .lscroll:focus-visible { outline: 2px solid var(--mat-sys-primary); outline-offset: -2px; }
+#oracle-logs .lscroll { height: 380px; overflow: auto; overscroll-behavior: contain; }
+#oracle-logs table { border-collapse: collapse; width: max-content; min-width: 100%; font: 14px/1.35 var(--or-font, Inter, Roboto, sans-serif); }
+#oracle-logs th { position: sticky; top: 0; z-index: 1; text-align: left; white-space: nowrap; padding: 8px 12px; background: var(--mat-sys-surface-container); color: var(--mat-sys-on-surface-variant); font-weight: 500; font-size: 12.5px; letter-spacing: .1em; text-transform: uppercase; border-bottom: 1px solid var(--mat-sys-outline-variant); }
+#oracle-logs td { white-space: nowrap; padding: 7px 12px; border-bottom: 1px solid var(--mat-sys-outline-variant); max-width: 640px; overflow: hidden; text-overflow: ellipsis; }
+#oracle-logs td:first-child { font-family: var(--or-mono); font-size: 13.5px; color: var(--mat-sys-on-surface-variant); }
+#oracle-logs tr.bad td { color: #ff7b72; }
+html:not(.oracle-dark) #oracle-logs tr.bad td { color: #b3261e; }
+@media (max-width: 700px) { #oracle-logs .lscroll { height: 320px; } #oracle-logs .lexport { height: 40px; } }
+
+/* ---- dashboard: services, connections, storage and security (administrators only, added 2026-12-17) ---- */
+#oracle-status { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 0 0 12px; container-type: inline-size; --ors-warn: #ffb648; --ors-bad: #ff7b72; }
+html:not(.oracle-dark):not([data-oracle-theme=signal]):not([data-oracle-theme=blood]):not([data-oracle-theme=neo]) #oracle-status { --ors-warn: #8a5a00; --ors-bad: #b3261e; }
+html[data-oracle-theme=blood] #oracle-status { --ors-warn: #ffd166; --ors-bad: #ffd166; }
+html.oracle-status-on [data-oracle-hidden] { display: none !important; }
+#oracle-status .spanel { min-width: 0; border: 1px solid var(--mat-sys-outline-variant); background: var(--mat-sys-surface-container-low); color: var(--mat-sys-on-surface); }
+#oracle-status .ph { display: flex; align-items: center; gap: 12px; min-height: 40px; padding: 0 8px 0 14px; border-bottom: 1px solid var(--mat-sys-outline-variant); }
+#oracle-status .pname { font: 600 14.5px/1 var(--or-font, Inter, Roboto, sans-serif); letter-spacing: .14em; text-transform: uppercase; color: var(--mat-sys-primary); white-space: nowrap; }
+html[data-oracle-theme=blood] #oracle-status .pname { color: #ff5c5c; }
+#oracle-status .pnote { flex: 1; min-width: 0; color: var(--mat-sys-on-surface-variant); font: 13.5px/1.2 var(--or-mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#oracle-status .pnote.att { color: var(--ors-warn); }
+#oracle-status .box { min-width: 0; border: 1px solid var(--mat-sys-outline-variant); background: var(--mat-sys-surface-container); }
+#oracle-status .bhead { display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px; border-bottom: 1px solid var(--mat-sys-outline-variant); font: 600 13px/1.2 var(--or-font, Inter, Roboto, sans-serif); letter-spacing: .1em; text-transform: uppercase; color: var(--mat-sys-on-surface-variant); }
+#oracle-status .none { padding: 12px; font: 14px/1.4 var(--or-font, Inter, Roboto, sans-serif); color: var(--mat-sys-on-surface-variant); }
+/* services */
+#oracle-status .sgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr)); gap: 12px; padding: 12px; }
+#oracle-status .scard { padding: 12px 14px; }
+#oracle-status .scard.down { border-color: var(--ors-bad); }
+#oracle-status .stop { display: flex; align-items: baseline; gap: 10px; }
+#oracle-status .sname { min-width: 0; font: 600 15px/1.2 var(--or-font, Inter, Roboto, sans-serif); letter-spacing: .08em; text-transform: uppercase; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#oracle-status .sstate { margin-left: auto; flex: none; font: 600 13px/1 var(--or-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--mat-sys-primary); }
+html[data-oracle-theme=blood] #oracle-status .sstate { color: #ff5c5c; }
+#oracle-status .scard.down .sstate { color: var(--ors-bad); }
+#oracle-status .swhat { margin-top: 4px; font: 13.5px/1.35 var(--or-font, Inter, Roboto, sans-serif); color: var(--mat-sys-on-surface-variant); }
+#oracle-status .sdetail { margin-top: 10px; min-height: 20px; font: 15px/1.35 var(--or-font, Inter, Roboto, sans-serif); }
+#oracle-status .sfacts { margin-top: 4px; font: 13.5px/1.35 var(--or-mono); color: var(--mat-sys-on-surface-variant); }
+#oracle-status .sstrip { display: flex; gap: 2px; height: 12px; margin-top: 12px; }
+#oracle-status .sstrip i { flex: 1; min-width: 0; background: var(--mat-sys-surface-container-highest); }
+#oracle-status .sstrip i.u { background: var(--mat-sys-primary); }
+#oracle-status .sstrip i.d { background: var(--ors-bad); }
+#oracle-status .sfoot { display: flex; justify-content: space-between; gap: 10px; margin-top: 6px; font: 13px/1 var(--or-mono); color: var(--mat-sys-on-surface-variant); }
+#oracle-status .soff { padding: 0 14px 12px; font: 13.5px/1.3 var(--or-mono); color: var(--mat-sys-on-surface-variant); }
+/* connected now */
+#oracle-status .cgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: 12px; padding: 12px; align-items: start; }
+#oracle-status .crow { padding: 9px 12px; border-bottom: 1px solid var(--mat-sys-outline-variant); }
+#oracle-status .crow:last-child { border-bottom: 0; }
+#oracle-status .c1 { display: flex; gap: 10px; align-items: baseline; font: 15px/1.3 var(--or-font, Inter, Roboto, sans-serif); }
+#oracle-status .cwho { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+#oracle-status .cwhen { margin-left: auto; flex: none; font: 13.5px/1.2 var(--or-mono); color: var(--mat-sys-on-surface-variant); }
+#oracle-status .cwhen.on { color: var(--mat-sys-primary); font-weight: 600; }
+html[data-oracle-theme=blood] #oracle-status .cwhen.on { color: #ff5c5c; }
+#oracle-status .crow.off .cwho { color: var(--mat-sys-on-surface-variant); font-weight: 400; }
+#oracle-status .c2 { margin-top: 3px; font: 13.5px/1.4 var(--or-mono); color: var(--mat-sys-on-surface-variant); overflow-wrap: anywhere; }
+/* network information */
+#oracle-status .kv { display: grid; grid-template-columns: minmax(96px, 128px) minmax(0, 1fr); gap: 2px 12px; padding: 8px 12px; border-bottom: 1px solid var(--mat-sys-outline-variant); align-items: baseline; }
+#oracle-status .kv:last-child { border-bottom: 0; }
+#oracle-status .kk { font: 14px/1.35 var(--or-font, Inter, Roboto, sans-serif); color: var(--mat-sys-on-surface-variant); }
+#oracle-status .kvv { font: 14.5px/1.4 var(--or-mono); overflow-wrap: anywhere; user-select: all; }
+#oracle-status .kvv.big { font-size: 18px; font-weight: 600; }
+#oracle-status .kvv.warn { color: var(--ors-warn); }
+#oracle-keep { display: flex; align-items: center; gap: 10px; margin: 2px 0 0; padding: 8px 0; min-height: 44px; cursor: pointer; font: 15px/1.3 var(--or-font, Inter, Roboto, sans-serif); color: var(--mat-sys-on-surface); }
+#oracle-keep input { width: 20px; height: 20px; margin: 0; flex: none; border-radius: 0; accent-color: var(--mat-sys-primary); cursor: pointer; }
+#oracle-keep-hint { margin: 0 0 4px 30px; font: 13px/1.4 var(--or-font, Inter, Roboto, sans-serif); color: var(--mat-sys-on-surface-variant); }
+#oracle-resume { position: fixed; inset: 0; z-index: 3000; display: flex; align-items: center; justify-content: center; background: var(--mat-sys-background); color: var(--mat-sys-on-surface); font: 600 17px/1.3 var(--or-font, Inter, Roboto, sans-serif); letter-spacing: .04em; }
+#oracle-status .kvv.cps { user-select: text; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+#oracle-status .cpt { color: var(--mat-sys-on-surface-variant); }
+#oracle-status .cp { font: inherit; color: var(--mat-sys-on-surface); background: transparent; border: 1px solid var(--mat-sys-outline-variant); border-radius: 0; padding: 3px 8px; margin: 0; cursor: pointer; text-align: left; overflow-wrap: anywhere; }
+#oracle-status .cp:hover, #oracle-status .cp:focus-visible { border-color: var(--mat-sys-primary); outline: 0; }
+#oracle-status .cp::after { content: "  copy"; color: var(--mat-sys-on-surface-variant); }
+#oracle-status .cp.done { border-color: var(--mat-sys-primary); }
+#oracle-status .cp.done::after { content: "  copied"; color: var(--mat-sys-primary); }
+#oracle-status .cp.fail::after { content: "  not copied"; color: var(--ors-warn); }
+@media (max-width: 700px) { #oracle-status .cp { padding: 8px 10px; } }
+@media (max-width: 700px) { #oracle-status .kv { grid-template-columns: 1fr; } }
+/* storage */
+#oracle-status .stwrap { display: grid; grid-template-columns: 1fr; gap: 12px; padding: 12px; align-items: start; }
+@container (min-width: 900px) { #oracle-status .stwrap { grid-template-columns: 1.15fr 1fr; } }
+#oracle-status .wcard { background: var(--mat-sys-surface-container); border: 1px solid var(--mat-sys-outline-variant); }
+#oracle-status .shrow { padding: 11px 12px; border-bottom: 1px solid var(--mat-sys-outline-variant); }
+#oracle-status .shrow:last-child { border-bottom: 0; }
+#oracle-status .shline { display: flex; align-items: center; gap: 12px; }
+#oracle-status .shname { width: 132px; flex: none; font: 600 14.5px/1.2 var(--or-font, Inter, Roboto, sans-serif); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#oracle-status .gauge { flex: 1; min-width: 0; height: 14px; background: var(--mat-sys-surface-container-high); border: 1px solid var(--mat-sys-outline-variant); }
+#oracle-status .gauge i { display: block; height: 100%; width: 0; background: var(--mat-sys-primary); }
+#oracle-status .shval { width: 84px; flex: none; text-align: right; font: 600 15px/1 var(--or-mono); }
+#oracle-status .shsub { margin: 6px 0 0 144px; font: 13.5px/1.3 var(--or-mono); color: var(--mat-sys-on-surface-variant); }
+/* security */
+#oracle-status .secwrap { display: grid; grid-template-columns: 1fr; gap: 12px; padding: 12px; align-items: start; }
+@container (min-width: 1000px) { #oracle-status .secwrap { grid-template-columns: 1.1fr 1fr; } }
+#oracle-status .secside { display: grid; gap: 12px; min-width: 0; }
+#oracle-status .chk { display: grid; grid-template-columns: 12px minmax(110px, 200px) minmax(0, 1fr); gap: 3px 12px; padding: 10px 12px; border-bottom: 1px solid var(--mat-sys-outline-variant); }
+#oracle-status .chk:last-child { border-bottom: 0; }
+#oracle-status .chk .mark { width: 10px; height: 10px; margin-top: 5px; box-sizing: border-box; background: var(--mat-sys-primary); }
+#oracle-status .chk.info .mark { background: transparent; border: 2px solid var(--mat-sys-on-surface-variant); }
+#oracle-status .chk.warn .mark { background: var(--ors-warn); }
+#oracle-status .chk.bad .mark { background: var(--ors-bad); }
+#oracle-status .clab { font: 600 14.5px/1.35 var(--or-font, Inter, Roboto, sans-serif); }
+#oracle-status .cval { font: 15px/1.35 var(--or-font, Inter, Roboto, sans-serif); min-width: 0; overflow-wrap: anywhere; }
+#oracle-status .chk.warn .cval { color: var(--ors-warn); } #oracle-status .chk.bad .cval { color: var(--ors-bad); }
+#oracle-status .cnote { grid-column: 3; font: 13.5px/1.4 var(--or-mono); color: var(--mat-sys-on-surface-variant); min-width: 0; overflow-wrap: anywhere; }
+#oracle-status .dbars { display: flex; gap: 8px; height: 132px; padding: 12px; }
+#oracle-status .dbar { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; }
+#oracle-status .dn { font: 600 14px/1 var(--or-mono); }
+#oracle-status .dcol { flex: 1; width: 100%; display: flex; align-items: flex-end; margin: 6px 0; background: var(--mat-sys-surface-container-high); border: 1px solid var(--mat-sys-outline-variant); box-sizing: border-box; }
+#oracle-status .dcol i { display: block; width: 100%; background: var(--ors-bad); }
+#oracle-status .dl { font: 13px/1 var(--or-mono); color: var(--mat-sys-on-surface-variant); white-space: nowrap; }
+#oracle-status .srcscroll { max-height: 264px; overflow: auto; overscroll-behavior: contain; }
+#oracle-status .srcscroll:focus-visible { outline: 2px solid var(--mat-sys-primary); outline-offset: -2px; }
+#oracle-status table { border-collapse: collapse; width: max-content; min-width: 100%; font: 14px/1.35 var(--or-font, Inter, Roboto, sans-serif); }
+#oracle-status th { position: sticky; top: 0; z-index: 1; text-align: left; white-space: nowrap; padding: 8px 12px; background: var(--mat-sys-surface-container-high); color: var(--mat-sys-on-surface-variant); font-weight: 500; font-size: 12.5px; letter-spacing: .1em; text-transform: uppercase; border-bottom: 1px solid var(--mat-sys-outline-variant); }
+#oracle-status td { white-space: nowrap; padding: 7px 12px; border-bottom: 1px solid var(--mat-sys-outline-variant); max-width: 320px; overflow: hidden; text-overflow: ellipsis; }
+#oracle-status tr:last-child td { border-bottom: 0; }
+@media (max-width: 700px) {
+  #oracle-status .ph { flex-wrap: wrap; padding: 8px 12px; row-gap: 8px; } #oracle-status .pnote { white-space: normal; }
+  #oracle-status .wrange button { height: 40px; min-width: 52px; } #oracle-status .wnow { font-size: 22px; }
+  #oracle-status .shname { width: 96px; } #oracle-status .shsub { margin-left: 0; }
+  #oracle-status .chk { grid-template-columns: 12px minmax(0, 1fr); } #oracle-status .cval, #oracle-status .cnote { grid-column: 2; }
+  #oracle-status .dbars { gap: 4px; } #oracle-status .dl { font-size: 12.5px; letter-spacing: -.02em; }
+  #oracle-status [data-p=storage] .pnote { order: 3; flex-basis: 100%; } #oracle-status [data-p=storage] .wrange { margin-left: auto; }
+}
+/* storage chart: the System panel's chart rules */
+#oracle-status .wrange { display: flex; margin-left: auto; flex: none; }
+#oracle-status .wrange button { font: 600 13px/1 var(--or-mono); color: var(--mat-sys-on-surface-variant); background: transparent; border: 1px solid var(--mat-sys-outline-variant); border-left-width: 0; height: 28px; min-width: 46px; padding: 0 10px; cursor: pointer; }
+#oracle-status .wrange button:first-child { border-left-width: 1px; }
+#oracle-status .wrange button[aria-pressed=true] { background: var(--mat-sys-primary); color: var(--mat-sys-on-primary); border-color: var(--mat-sys-primary); }
+#oracle-status .wrange button:focus-visible { outline: 2px solid var(--mat-sys-primary); outline-offset: 2px; }
+#oracle-status .wcard { background: var(--mat-sys-surface-container-low); padding: 14px 16px 10px; min-width: 0; }
+#oracle-status .whead { display: flex; align-items: baseline; gap: 12px; }
+#oracle-status .wname { font: 600 13.5px/1 var(--or-font, Inter, Roboto, sans-serif); letter-spacing: .14em; text-transform: uppercase; color: var(--mat-sys-on-surface-variant); }
+#oracle-status .wnow { margin-left: auto; font: 600 26px/1 var(--or-mono); color: var(--mat-sys-on-surface); }
+#oracle-status .wsub { margin-top: 6px; min-height: 18px; font: 14px/1.3 var(--or-mono); color: var(--mat-sys-on-surface-variant); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#oracle-status .wplot { position: relative; margin-top: 8px; }
+#oracle-status .wplot svg { display: block; width: 100%; touch-action: pan-y; }
+#oracle-status .wgrid { stroke: var(--mat-sys-outline-variant); stroke-width: 1; }
+#oracle-status .wax { fill: var(--mat-sys-on-surface-variant); font: 12.5px var(--or-mono); }
+#oracle-status .wser { fill: none; stroke: var(--mat-sys-primary); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+#oracle-status .wser.s1 { stroke: var(--mat-sys-on-surface-variant); stroke-dasharray: 5 4; }
+#oracle-status .warea { fill: var(--mat-sys-primary); opacity: .12; stroke: none; }
+#oracle-status .wdot { fill: var(--mat-sys-primary); stroke: var(--mat-sys-surface-container-low); stroke-width: 2; }
+#oracle-status .wdot.s1 { fill: var(--mat-sys-on-surface-variant); }
+#oracle-status .wcross { stroke: var(--mat-sys-on-surface-variant); stroke-width: 1; }
+#oracle-status .wtip { display: none; position: absolute; top: 4px; pointer-events: none; background: var(--mat-sys-surface-container-high); border: 1px solid var(--mat-sys-outline); color: var(--mat-sys-on-surface); padding: 6px 9px; font: 13.5px/1.45 var(--or-mono); white-space: nowrap; z-index: 2; }
+#oracle-status .wtip b { display: block; font-weight: 600; color: var(--mat-sys-on-surface-variant); }
+#oracle-status .wtip span { display: block; }
+#oracle-status .wcard { background: var(--mat-sys-surface-container); border: 1px solid var(--mat-sys-outline-variant); }
+
+/* ================= shell redesign (2026-12-17): menu, top bar, tables, forms, phone =================
+   Review and reasons: docs/design-review.md. Colours come from the
+   theme variables only, so every look follows. */
+html { --or-nav-w: 264px; --or-bar-h: 56px; }
+/* colours are set on body: the looks define their variables there, so they must be read there too */
+body { --or-rule: var(--mat-sys-outline-variant); --or-dim: var(--mat-sys-on-surface-variant); --or-ok: #63d08f; --or-warn: #ffb648; --or-bad: #ff7b72; }
+html:not(.oracle-dark):not([data-oracle-theme=signal]):not([data-oracle-theme=blood]):not([data-oracle-theme=neo]) body { --or-ok: #17703a; --or-warn: #8a5a00; --or-bad: #b3261e; }
+html[data-oracle-theme=blood] body { --or-bad: #ff8a80; }
+
+/* ---------- menu ---------- */
+mat-sidenav#omv-workbench-navigation { width: var(--or-nav-w) !important; border-right: 1px solid var(--or-rule) !important; background: var(--mat-sys-surface-container-lowest) !important; box-shadow: none !important; }
+mat-sidenav#omv-workbench-navigation.mat-drawer-side.mat-drawer-opened ~ mat-sidenav-content { margin-left: var(--or-nav-w) !important; }
+.omv-navigation-bar { background: transparent !important; }
+.omv-navigation-bar mat-toolbar.header { height: var(--or-bar-h) !important; min-height: var(--or-bar-h) !important; padding: 0 16px !important; border-bottom: 1px solid var(--or-rule) !important; background: transparent !important; }
+.omv-navigation-bar mat-toolbar.header .logo { width: 62px !important; -webkit-mask-size: auto 24px !important; mask-size: auto 24px !important; -webkit-mask-position: left center !important; mask-position: left center !important; }
+.omv-navigation-bar mat-toolbar.header::after { font-size: 14px; letter-spacing: .24em; }
+/* the stock search field gives way to the search that jumps to any page */
+.omv-navigation-bar > .search { display: none !important; }
+#oracle-navtop { flex: none; padding: 12px 12px 4px; display: grid; gap: 6px; }
+#oracle-find, #oracle-files { display: flex; align-items: center; gap: 10px; width: 100%; height: 38px; padding: 0 10px; margin: 0; border-radius: 0; cursor: pointer; text-align: left; text-decoration: none; box-sizing: border-box;
+  font: 14.5px/1 var(--or-font, Inter, Roboto, sans-serif); color: var(--or-dim); background: var(--mat-sys-surface-container-low); border: 1px solid var(--or-rule); }
+#oracle-find:hover, #oracle-files:hover, #oracle-find:focus-visible, #oracle-files:focus-visible { color: var(--mat-sys-on-surface); border-color: var(--mat-sys-outline); outline: 0; }
+#oracle-find svg, #oracle-files svg { width: 18px; height: 18px; flex: none; fill: currentColor; }
+#oracle-find span, #oracle-files span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#oracle-find kbd { font: 11.5px/1 var(--or-mono); padding: 4px 6px; border: 1px solid var(--or-rule); color: var(--or-dim); }
+#oracle-files { background: transparent; color: var(--mat-sys-on-surface); font-weight: 600; letter-spacing: .1em; text-transform: uppercase; font-size: 13px; }
+#oracle-files svg { color: var(--mat-sys-primary); }
+.omv-navigation-bar mat-nav-list { padding: 6px 12px 16px !important; }
+.omv-navigation-bar .mat-mdc-list-item { height: 38px !important; margin: 1px 0 !important; padding-right: 6px !important; border-radius: 0 !important; }
+.omv-navigation-bar .mat-mdc-list-item .mat-mdc-list-item-icon { width: 20px !important; height: 20px !important; margin: 0 12px 0 0 !important; color: var(--or-dim) !important; }
+.omv-navigation-bar .mat-mdc-list-item .mat-mdc-list-item-icon svg { width: 20px; height: 20px; }
+.omv-navigation-bar .mat-mdc-list-item .mat-mdc-list-item-meta { width: 18px !important; height: 18px !important; margin: 0 !important; color: var(--mat-sys-outline) !important; align-self: center !important; }
+.omv-navigation-bar .mat-mdc-list-item .mat-mdc-list-item-meta svg { width: 18px; height: 18px; }
+/* sections: small capitals */
+.omv-navigation-bar mat-nav-list > omv-navigation-bar-list-item > mat-list-item { padding-left: 10px !important; }
+.omv-navigation-bar mat-nav-list > omv-navigation-bar-list-item > mat-list-item .mat-mdc-list-item-title {
+  font: 600 13px/1 var(--or-font, Inter, Roboto, sans-serif) !important; letter-spacing: .1em !important; text-transform: uppercase; color: var(--or-dim) !important; }
+/* pages: plain text on a guide line, no icons */
+.omv-navigation-bar omv-navigation-bar-list-item > div { margin: 2px 0 6px 19px; padding-left: 0; border-left: 1px solid var(--or-rule); }
+.omv-navigation-bar omv-navigation-bar-list-item omv-navigation-bar-list-item > mat-list-item { padding-left: 14px !important; height: 34px !important; }
+.omv-navigation-bar omv-navigation-bar-list-item omv-navigation-bar-list-item > mat-list-item .mat-mdc-list-item-icon { display: none !important; }
+.omv-navigation-bar omv-navigation-bar-list-item omv-navigation-bar-list-item > mat-list-item .mat-mdc-list-item-title {
+  font: 400 14.5px/1 var(--or-font, Inter, Roboto, sans-serif) !important; letter-spacing: 0 !important; color: var(--or-dim) !important; }
+.omv-navigation-bar omv-navigation-bar-list-item omv-navigation-bar-list-item > div { margin-left: 14px; }
+/* hover, where you are */
+.omv-navigation-bar .mat-mdc-list-item:hover .mat-mdc-list-item-title, .omv-navigation-bar .mat-mdc-list-item:hover .mat-mdc-list-item-icon { color: var(--mat-sys-on-surface) !important; }
+.omv-navigation-bar .mat-mdc-list-item::before, .omv-navigation-bar .mat-mdc-list-item .mat-focus-indicator::before { border-radius: 0 !important; }
+.omv-navigation-bar .mat-mdc-list-item.mdc-list-item--activated { background: var(--mat-sys-surface-container-high) !important; box-shadow: inset 2px 0 0 var(--mat-sys-primary); }
+.omv-navigation-bar omv-navigation-bar-list-item omv-navigation-bar-list-item > mat-list-item.mdc-list-item--activated { margin-left: -1px !important; }
+.omv-navigation-bar .mat-mdc-list-item.mdc-list-item--activated .mat-mdc-list-item-title { color: var(--mat-sys-on-surface) !important; font-weight: 600 !important; }
+.omv-navigation-bar .mat-mdc-list-item.mdc-list-item--activated .mat-mdc-list-item-icon { color: var(--mat-sys-primary) !important; }
+.omv-navigation-bar mat-nav-list > omv-navigation-bar-list-item:has(.mdc-list-item--activated) > mat-list-item .mat-mdc-list-item-title { color: var(--mat-sys-on-surface) !important; }
+.omv-navigation-bar mat-nav-list > omv-navigation-bar-list-item:has(.mdc-list-item--activated) > mat-list-item .mat-mdc-list-item-icon { color: var(--mat-sys-primary) !important; }
+.omv-navigation-bar omv-navigation-bar-list-item omv-navigation-bar-list-item:has(.mdc-list-item--activated) > mat-list-item .mat-mdc-list-item-title { color: var(--mat-sys-on-surface) !important; }
+/* foot: theme and width */
+#oracle-navfoot { flex: none; display: flex; align-items: center; gap: 8px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--or-rule); }
+#oracle-navfoot label { font: 600 11.5px/1 var(--or-font, Inter, Roboto, sans-serif); letter-spacing: .12em; text-transform: uppercase; color: var(--or-dim); }
+#oracle-navfoot #oracle-theme-sel { flex: 1; min-width: 0; max-width: none; margin: 0; height: 34px; background: transparent; }
+#oracle-rail-btn { flex: none; width: 34px; height: 34px; padding: 0; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 0; background: transparent; border: 1px solid var(--or-rule); color: var(--or-dim); }
+#oracle-rail-btn:hover, #oracle-rail-btn:focus-visible { color: var(--mat-sys-on-surface); border-color: var(--mat-sys-outline); outline: 0; }
+#oracle-rail-btn svg { width: 18px; height: 18px; fill: currentColor; }
+/* rail: icons only, opens while the pointer is on it */
+@media (min-width: 1000px) {
+  html.oracle-rail { --or-rail-w: 57px; }
+  html.oracle-rail mat-sidenav#omv-workbench-navigation.mat-drawer-side { width: var(--or-rail-w) !important; overflow: hidden; transition: width .14s ease .12s; z-index: 5; }
+  html.oracle-rail mat-sidenav#omv-workbench-navigation.mat-drawer-side.mat-drawer-opened ~ mat-sidenav-content { margin-left: var(--or-rail-w) !important; }
+  html.oracle-rail mat-sidenav#omv-workbench-navigation.mat-drawer-side:hover { width: var(--or-nav-w) !important; box-shadow: 12px 0 28px rgba(0, 0, 0, .35) !important; }
+  html.oracle-rail mat-sidenav#omv-workbench-navigation.mat-drawer-side .omv-navigation-bar { width: var(--or-nav-w); }
+  html.oracle-rail mat-sidenav#omv-workbench-navigation.mat-drawer-side:not(:hover) :is(omv-navigation-bar-list-item > div, .mat-mdc-list-item-meta, #oracle-find span, #oracle-find kbd, #oracle-files span, #oracle-navfoot label, #oracle-navfoot select) { display: none !important; }
+  html.oracle-rail mat-sidenav#omv-workbench-navigation.mat-drawer-side:not(:hover) :is(#oracle-find, #oracle-files) { width: 34px; padding: 0; justify-content: center; }
+  html.oracle-rail mat-sidenav#omv-workbench-navigation.mat-drawer-side:not(:hover) mat-toolbar.header::after { display: none; }
+  html.oracle-rail mat-sidenav#omv-workbench-navigation.mat-drawer-side:not(:hover) mat-toolbar.header { padding: 0 10px !important; }
+  html.oracle-rail mat-sidenav#omv-workbench-navigation.mat-drawer-side:not(:hover) mat-toolbar.header .logo { width: 36px !important; -webkit-mask-size: auto 14px !important; mask-size: auto 14px !important; }
+  html.oracle-rail mat-sidenav#omv-workbench-navigation.mat-drawer-side:not(:hover) mat-nav-list > omv-navigation-bar-list-item > mat-list-item { width: 34px; padding-left: 7px !important; }
+}
+@media (max-width: 999px) { #oracle-rail-btn { display: none; } }
+@media (prefers-reduced-motion: reduce) { html.oracle-rail mat-sidenav#omv-workbench-navigation.mat-drawer-side { transition: none; } }
+
+/* ---------- top bar with the breadcrumb in it ---------- */
+omv-top-bar mat-toolbar { height: var(--or-bar-h) !important; min-height: var(--or-bar-h) !important; padding: 0 12px 0 8px !important; background: var(--mat-sys-background) !important; }
+omv-top-bar .hostname, omv-top-bar mat-divider { display: none !important; }
+omv-top-bar mat-toolbar > button { width: 40px !important; height: 40px !important; padding: 8px !important; color: var(--or-dim) !important; }
+omv-top-bar mat-toolbar > button:hover { color: var(--mat-sys-on-surface) !important; }
+omv-top-bar mat-toolbar > button:last-of-type { margin-left: 10px; }
+omv-top-bar mat-toolbar > button:last-of-type::after { content: ""; position: absolute; left: -6px; top: 8px; bottom: 8px; width: 1px; background: var(--or-rule); }
+mat-sidenav-content > omv-breadcrumb { position: absolute; z-index: 3; top: 0; left: 52px; height: var(--or-bar-h); margin: 0 !important; display: flex; align-items: center; max-width: calc(100% - 52px - 420px); min-width: 0; pointer-events: none; }
+mat-sidenav-content > omv-breadcrumb nav { pointer-events: auto; min-width: 0; max-width: 100%; }
+omv-breadcrumb nav a { min-height: 36px; padding: 0 4px; color: var(--or-dim) !important; font: 14.5px/1 var(--or-font, Inter, Roboto, sans-serif) !important; text-decoration: none; }
+omv-breadcrumb nav a:hover { color: var(--mat-sys-on-surface) !important; }
+omv-breadcrumb nav a:first-child { min-width: 32px; }
+omv-breadcrumb nav a:first-child mat-icon { width: 20px; height: 20px; }
+omv-breadcrumb nav a:first-child mat-icon svg { width: 20px; height: 20px; }
+omv-breadcrumb nav > div { display: inline-flex; align-items: center; flex: none; }
+omv-breadcrumb nav mat-divider { display: none !important; }
+omv-breadcrumb nav > div::before { content: "/"; color: var(--mat-sys-outline); margin: 0 6px; font: 14.5px/1 var(--or-mono); }
+omv-breadcrumb nav > div:last-child a { color: var(--mat-sys-on-surface) !important; font-weight: 600 !important; font-size: 15.5px !important; letter-spacing: .01em; }
+#oracle-find-top { display: inline-flex; align-items: center; gap: 10px; height: 36px; width: 250px; padding: 0 10px; margin: 0 14px 0 0; border-radius: 0; cursor: pointer; box-sizing: border-box;
+  font: 14px/1 var(--or-font, Inter, Roboto, sans-serif); color: var(--or-dim); background: var(--mat-sys-surface-container-low); border: 1px solid var(--or-rule); }
+#oracle-find-top:hover, #oracle-find-top:focus-visible { color: var(--mat-sys-on-surface); border-color: var(--mat-sys-outline); outline: 0; }
+#oracle-find-top svg { width: 18px; height: 18px; fill: currentColor; flex: none; }
+#oracle-find-top span { flex: 1; text-align: left; }
+#oracle-find-top kbd { font: 11.5px/1 var(--or-mono); padding: 4px 6px; border: 1px solid var(--or-rule); }
+@media (max-width: 1180px) { #oracle-find-top { width: 40px; padding: 0; justify-content: center; border-color: transparent; background: transparent; margin-right: 2px; } #oracle-find-top span, #oracle-find-top kbd { display: none; } mat-sidenav-content > omv-breadcrumb { max-width: calc(100% - 52px - 230px); } }
+
+/* ---------- pages ---------- */
+#omv-workbench-router-outlet { padding-top: 4px; }
+mat-card.mat-mdc-card.omv-m { margin: 16px 24px !important; }
+.omv-dashboard-page-container { padding-top: 12px; }
+
+/* ---------- tables ---------- */
+omv-intuition-datatable-page > mat-card.mat-mdc-card { border: 0 !important; background: transparent !important; }
+omv-intuition-datatable-page > mat-card > mat-card-content { padding: 0 !important; }
+omv-datatable { display: block; border: 1px solid var(--or-rule); background: var(--mat-sys-surface-container-lowest); }
+omv-datatable > .action-toolbar mat-toolbar { height: 50px !important; min-height: 50px !important; padding: 0 8px !important; background: var(--mat-sys-surface-container-low) !important; border-bottom: 1px solid var(--or-rule); }
+omv-datatable > .action-toolbar button.mat-mdc-icon-button { width: 36px !important; height: 36px !important; padding: 7px !important; color: var(--mat-sys-on-surface) !important; }
+omv-datatable > .action-toolbar button.mat-mdc-icon-button mat-icon, omv-datatable > .action-toolbar button.mat-mdc-icon-button svg { width: 22px; height: 22px; }
+omv-datatable > .action-toolbar button.mat-mdc-icon-button:hover:not([disabled]) { background: var(--mat-sys-surface-container-highest) !important; }
+omv-datatable > .action-toolbar button.mat-mdc-icon-button.mat-mdc-button-disabled, omv-datatable > .action-toolbar button.mat-mdc-icon-button[disabled] { color: var(--mat-sys-outline) !important; opacity: .45; }
+omv-datatable > .action-toolbar omv-datatable-actions button:has(mat-icon[data-mat-icon-name^="plus"]):not([disabled]) { color: var(--mat-sys-primary) !important; }
+omv-datatable > .action-toolbar omv-datatable-actions button:has(mat-icon[data-mat-icon-name^="delete"]):not([disabled]):hover, omv-datatable > .action-toolbar omv-datatable-actions button:has(mat-icon[data-mat-icon-name^="trash"]):not([disabled]):hover { color: var(--or-bad) !important; }
+omv-datatable > .action-toolbar mat-divider { border-color: var(--or-rule) !important; height: 22px !important; margin: 0 6px !important; }
+/* the table's own search: a boxed field */
+omv-datatable > .action-toolbar mat-form-field { --mat-form-field-container-height: 36px; --mat-form-field-container-vertical-padding: 6px; --mat-form-field-filled-with-label-container-padding-top: 6px; --mat-form-field-filled-with-label-container-padding-bottom: 6px; font-size: 14.5px; }
+omv-datatable > .action-toolbar mat-form-field .mdc-text-field { background: var(--mat-sys-surface-container-lowest) !important; border: 1px solid var(--or-rule); padding: 0 4px 0 8px !important; height: 36px; }
+omv-datatable > .action-toolbar mat-form-field .mdc-text-field--focused { border-color: var(--mat-sys-primary); }
+omv-datatable > .action-toolbar mat-form-field .mdc-line-ripple, omv-datatable > .action-toolbar mat-form-field .mat-mdc-form-field-subscript-wrapper { display: none !important; }
+omv-datatable > .action-toolbar mat-form-field .mat-mdc-form-field-icon-prefix, omv-datatable > .action-toolbar mat-form-field .mat-mdc-form-field-icon-suffix { padding: 0 !important; align-self: center; }
+omv-datatable > .action-toolbar mat-form-field .mat-mdc-form-field-icon-prefix mat-icon { padding: 0 6px 0 0 !important; width: 20px; height: 20px; color: var(--or-dim); }
+omv-datatable > .action-toolbar mat-form-field .mat-mdc-form-field-icon-suffix button { width: 30px !important; height: 30px !important; padding: 4px !important; }
+omv-datatable > .action-toolbar mat-form-field .mat-mdc-form-field-infix { min-height: 34px !important; padding-top: 6px !important; padding-bottom: 6px !important; }
+/* head and rows */
+ngx-datatable .datatable-header { border-bottom: 1px solid var(--or-rule) !important; background: transparent !important; }
+ngx-datatable .datatable-header .datatable-header-cell { padding: 0 14px !important; display: flex; align-items: center; }
+ngx-datatable .datatable-header .datatable-header-cell-label, ngx-datatable .datatable-header .datatable-header-cell { font: 600 12px/1 var(--or-font, Inter, Roboto, sans-serif) !important; letter-spacing: .1em !important; text-transform: uppercase; color: var(--or-dim) !important; }
+ngx-datatable .datatable-body .datatable-body-row { border-bottom: 1px solid var(--or-rule) !important; }
+ngx-datatable .datatable-body .datatable-row-wrapper:last-child .datatable-body-row { border-bottom: 0 !important; }
+ngx-datatable .datatable-body .datatable-body-cell { padding: 0 14px !important; display: flex !important; align-items: center; min-height: 46px; font-size: 14.5px; }
+ngx-datatable .datatable-body .datatable-body-cell-label { min-width: 0; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+ngx-datatable .datatable-body .datatable-body-cell-label > span, ngx-datatable .datatable-body .datatable-body-cell-label > div > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; display: block; }
+ngx-datatable .datatable-body .datatable-body-cell-label > div.omv-display-flex { flex-wrap: nowrap !important; min-width: 0; }
+ngx-datatable .datatable-body .datatable-body-cell-label mat-icon.omv-icon-sm { flex: none; color: var(--or-dim); }
+ngx-datatable .datatable-body .datatable-body-cell-label > mat-icon { width: 20px; height: 20px; color: var(--or-dim); }
+ngx-datatable .datatable-body .datatable-body-cell-label > mat-icon svg { width: 20px; height: 20px; }
+ngx-datatable .datatable-body .datatable-body-row:hover { background: var(--mat-sys-surface-container-low) !important; }
+ngx-datatable .datatable-body .datatable-body-row.active, ngx-datatable .datatable-body .datatable-body-row.active:hover { background: var(--mat-sys-surface-container-high) !important; box-shadow: inset 2px 0 0 var(--mat-sys-primary); }
+ngx-datatable .datatable-body .datatable-body-row.active .datatable-body-cell { color: var(--mat-sys-on-surface) !important; }
+/* marks: outlined, quiet */
+ngx-datatable mat-chip-set .mdc-evolution-chip-set__chips { flex-wrap: nowrap !important; margin: 0 !important; gap: 6px; }
+.mat-mdc-chip.mat-mdc-standard-chip { --mdc-chip-container-height: 24px; --mat-chip-container-height: 24px; height: 24px !important; margin: 0 !important; background: transparent !important; border: 1px solid var(--or-rule); }
+.mat-mdc-chip.mat-mdc-standard-chip .mdc-evolution-chip__action--primary { padding: 0 8px !important; }
+.mat-mdc-chip.mat-mdc-standard-chip .mdc-evolution-chip__text-label { font: 500 12.5px/1 var(--or-font, Inter, Roboto, sans-serif) !important; letter-spacing: .02em; color: var(--or-dim) !important; }
+.mat-mdc-chip.omv-background-color-pair-success { border-color: color-mix(in srgb, var(--or-ok) 55%, transparent); }
+.mat-mdc-chip.omv-background-color-pair-success .mdc-evolution-chip__text-label { color: var(--or-ok) !important; }
+.mat-mdc-chip:is(.omv-background-color-pair-error, .omv-background-color-pair-danger) { border-color: color-mix(in srgb, var(--or-bad) 60%, transparent); }
+.mat-mdc-chip:is(.omv-background-color-pair-error, .omv-background-color-pair-danger) .mdc-evolution-chip__text-label { color: var(--or-bad) !important; }
+.mat-mdc-chip.omv-background-color-pair-warning { border-color: color-mix(in srgb, var(--or-warn) 60%, transparent); }
+.mat-mdc-chip.omv-background-color-pair-warning .mdc-evolution-chip__text-label { color: var(--or-warn) !important; }
+/* foot */
+ngx-datatable .datatable-footer { border-top: 1px solid var(--or-rule) !important; background: var(--mat-sys-surface-container-low) !important; color: var(--or-dim) !important; }
+ngx-datatable .datatable-footer .datatable-footer-inner { height: 46px !important; padding: 0 6px 0 14px; }
+ngx-datatable .datatable-footer, ngx-datatable .datatable-footer .mat-mdc-paginator, ngx-datatable .datatable-footer .page-count { font: 13px/1 var(--or-font, Inter, Roboto, sans-serif) !important; color: var(--or-dim) !important; }
+ngx-datatable .mat-mdc-paginator { background: transparent !important; }
+ngx-datatable .mat-mdc-paginator-container { min-height: 44px !important; padding: 0 !important; }
+ngx-datatable .mat-mdc-paginator .mat-mdc-icon-button { width: 34px !important; height: 34px !important; padding: 5px !important; }
+
+/* ---------- forms ---------- */
+omv-intuition-form-page > mat-card.mat-mdc-card { max-width: 860px; background: var(--mat-sys-surface-container-lowest) !important; }
+omv-intuition-form-page mat-card-content { padding: 20px 24px 8px !important; }
+omv-intuition-form form p { margin: 0 0 14px !important; }
+omv-intuition-form .mat-mdc-form-field .mdc-text-field--filled, mat-dialog-container .mat-mdc-form-field .mdc-text-field--filled { background: var(--mat-sys-surface-container-low) !important; border: 1px solid var(--or-rule); }
+omv-intuition-form .mat-mdc-form-field .mdc-text-field--filled:hover, mat-dialog-container .mat-mdc-form-field .mdc-text-field--filled:hover { border-color: var(--mat-sys-outline); }
+omv-intuition-form .mat-mdc-form-field .mdc-text-field--focused, mat-dialog-container .mat-mdc-form-field .mdc-text-field--focused { border-color: var(--mat-sys-primary) !important; }
+omv-intuition-form .mat-mdc-form-field .mdc-text-field--invalid, mat-dialog-container .mat-mdc-form-field .mdc-text-field--invalid { border-color: var(--or-bad) !important; }
+omv-intuition-form .mat-mdc-form-field .mdc-line-ripple, mat-dialog-container .mat-mdc-form-field .mdc-line-ripple { display: none !important; }
+omv-intuition-form .mat-mdc-form-field .mat-mdc-floating-label, mat-dialog-container .mat-mdc-form-field .mat-mdc-floating-label { color: var(--or-dim) !important; letter-spacing: .02em; }
+omv-intuition-form .mat-mdc-form-field-hint, omv-intuition-form mat-hint, mat-dialog-container mat-hint { font: 13px/1.4 var(--or-font, Inter, Roboto, sans-serif) !important; color: var(--or-dim) !important; letter-spacing: 0 !important; }
+omv-intuition-form .mat-mdc-form-field-subscript-wrapper { margin-top: 3px; }
+mat-card-actions.mat-mdc-card-actions { padding: 12px 24px 20px !important; gap: 10px !important; }
+/* buttons: one filled main action, the rest outlined */
+.mdc-button.mat-mdc-unelevated-button:not(.mat-mdc-button-disabled) { background: transparent !important; color: var(--mat-sys-on-surface) !important; border: 1px solid var(--mat-sys-outline) !important; }
+.mdc-button.mat-mdc-unelevated-button:not(.mat-mdc-button-disabled):hover { border-color: var(--mat-sys-on-surface) !important; }
+.mdc-button.mat-mdc-unelevated-button.omv-background-color-pair-primary:not(.mat-mdc-button-disabled), omv-submit-button .mdc-button.mat-mdc-unelevated-button:not(.mat-mdc-button-disabled) {
+  background: var(--mat-sys-primary) !important; color: var(--mat-sys-on-primary) !important; border-color: var(--mat-sys-primary) !important; }
+.mdc-button.mat-mdc-unelevated-button.mat-mdc-button-disabled { background: transparent !important; border: 1px solid var(--or-rule) !important; color: var(--mat-sys-outline) !important; }
+.mdc-button.mat-mdc-unelevated-button { min-width: 96px; height: 40px !important; letter-spacing: .06em !important; font-weight: 600 !important; }
+omv-login-page mat-card .mdc-button.mat-mdc-unelevated-button { border: 0 !important; }
+
+/* ---------- section pages ---------- */
+omv-navigation-page mat-card.mat-mdc-card { background: var(--mat-sys-surface-container-lowest) !important; }
+omv-navigation-page mat-card.mat-mdc-card:hover { border-color: var(--mat-sys-outline) !important; background: var(--mat-sys-surface-container-low) !important; }
+
+/* ---------- menus, dialogs, messages ---------- */
+.mat-mdc-menu-panel { border: 1px solid var(--or-rule); box-shadow: 0 14px 34px rgba(0, 0, 0, .4) !important; }
+.mat-mdc-menu-item { min-height: 40px !important; }
+.mat-mdc-dialog-surface { border: 1px solid var(--or-rule); }
+.mat-mdc-tooltip-surface { font-size: 12.5px !important; }
+
+/* ---------- search that jumps to any page ---------- */
+#oracle-palette { position: fixed; inset: 0; z-index: 4000; display: flex; justify-content: center; align-items: flex-start; padding: 12vh 16px 16px; background: color-mix(in srgb, var(--mat-sys-background) 72%, transparent); }
+#oracle-palette .pbox { width: min(620px, 100%); max-height: min(560px, 76vh); display: flex; flex-direction: column; background: var(--mat-sys-surface-container-low); border: 1px solid var(--mat-sys-outline); box-shadow: 0 24px 60px rgba(0, 0, 0, .5); color: var(--mat-sys-on-surface); }
+#oracle-palette .pin { display: flex; align-items: center; gap: 10px; padding: 0 14px; height: 54px; flex: none; border-bottom: 1px solid var(--or-rule); }
+#oracle-palette .pin svg { width: 20px; height: 20px; fill: var(--or-dim); flex: none; }
+#oracle-palette input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: transparent; color: var(--mat-sys-on-surface); font: 17px/1 var(--or-font, Inter, Roboto, sans-serif); }
+#oracle-palette input::placeholder { color: var(--or-dim); }
+#oracle-palette .pin button, #oracle-palette .pfoot kbd { font: 11.5px/1 var(--or-mono); padding: 4px 6px; border: 1px solid var(--or-rule); color: var(--or-dim); background: transparent; border-radius: 0; }
+#oracle-palette .pin button { cursor: pointer; }
+#oracle-palette .plist { overflow-y: auto; flex: 1; min-height: 0; padding: 6px; }
+#oracle-palette .phead { padding: 10px 10px 6px; font: 600 11.5px/1 var(--or-font, Inter, Roboto, sans-serif); letter-spacing: .14em; text-transform: uppercase; color: var(--or-dim); }
+#oracle-palette .pitem { display: flex; align-items: baseline; gap: 10px; width: 100%; min-height: 42px; padding: 10px 10px; margin: 0; border: 0; border-radius: 0; background: transparent; color: var(--mat-sys-on-surface); text-align: left; cursor: pointer; font: 15px/1.2 var(--or-font, Inter, Roboto, sans-serif); box-sizing: border-box; }
+#oracle-palette .pitem b { font-weight: 600; flex: none; }
+#oracle-palette .pitem i { font-style: normal; color: var(--or-dim); font-size: 13.5px; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#oracle-palette .pitem.on { background: var(--mat-sys-surface-container-highest); box-shadow: inset 2px 0 0 var(--mat-sys-primary); }
+#oracle-palette .pnone { padding: 22px 12px; color: var(--or-dim); font: 14.5px/1.4 var(--or-font, Inter, Roboto, sans-serif); }
+#oracle-palette .pfoot { display: flex; gap: 16px; padding: 9px 14px; border-top: 1px solid var(--or-rule); flex: none; font: 12.5px/1 var(--or-font, Inter, Roboto, sans-serif); color: var(--or-dim); align-items: center; }
+
+/* ---------- phones ---------- */
+#oracle-tabs { display: none; }
+@media (max-width: 700px) {
+  html { --or-bar-h: 52px; }
+  mat-sidenav#omv-workbench-navigation { width: min(86vw, 330px) !important; }
+  .omv-navigation-bar .mat-mdc-list-item { height: 46px !important; }
+  .omv-navigation-bar omv-navigation-bar-list-item omv-navigation-bar-list-item > mat-list-item { height: 44px !important; }
+  .omv-navigation-bar mat-nav-list > omv-navigation-bar-list-item > mat-list-item .mat-mdc-list-item-title { font-size: 14px !important; }
+  .omv-navigation-bar omv-navigation-bar-list-item omv-navigation-bar-list-item > mat-list-item .mat-mdc-list-item-title { font-size: 16px !important; }
+  #oracle-find, #oracle-files { height: 46px; font-size: 16px; } #oracle-files { font-size: 14px; } #oracle-find kbd { display: none; }
+  #oracle-navfoot #oracle-theme-sel { height: 42px; font-size: 15px; }
+  /* top bar: the page name; the menu button moves to the bottom bar */
+  omv-top-bar mat-toolbar { padding: 0 4px 0 8px !important; }
+  omv-top-bar mat-toolbar > button:first-of-type { display: none !important; }
+  omv-top-bar mat-toolbar > button { width: 44px !important; height: 44px !important; padding: 10px !important; }
+  #oracle-find-top { display: none; }
+  mat-sidenav-content > omv-breadcrumb { left: 12px; max-width: calc(100% - 12px - 196px); }
+  omv-breadcrumb nav > a:first-child, omv-breadcrumb nav > div:not(:last-child), omv-breadcrumb nav > div::before { display: none !important; }
+  omv-breadcrumb nav > div:last-child { min-width: 0; flex: 1 1 auto; }
+  omv-breadcrumb nav > div:last-child a { font-size: 17px !important; min-width: 0; overflow: hidden; }
+  omv-breadcrumb nav > div:last-child a span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  mat-card.mat-mdc-card.omv-m { margin: 10px !important; }
+  #omv-workbench-router-outlet { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+  /* bottom bar */
+  #oracle-tabs { display: grid; grid-template-columns: repeat(4, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 90; height: calc(58px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom);
+    background: var(--mat-sys-surface-container-low); border-top: 1px solid var(--or-rule); }
+  #oracle-tabs button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent; cursor: pointer; color: var(--or-dim);
+    font: 600 11.5px/1 var(--or-font, Inter, Roboto, sans-serif); letter-spacing: .08em; text-transform: uppercase; -webkit-tap-highlight-color: transparent; }
+  #oracle-tabs button svg { width: 23px; height: 23px; fill: currentColor; }
+  #oracle-tabs button.on { color: var(--mat-sys-on-surface); box-shadow: inset 0 2px 0 var(--mat-sys-primary); }
+  #oracle-tabs button.on svg { color: var(--mat-sys-primary); }
+  #oracle-palette { padding: 0; align-items: stretch; }
+  #oracle-palette .pbox { width: 100%; max-height: none; height: 100%; border: 0; }
+  #oracle-palette .pitem { min-height: 50px; font-size: 16.5px; flex-wrap: wrap; row-gap: 3px; }
+  #oracle-palette .pfoot { display: none; }
+  #oracle-palette .pin button { padding: 9px 10px; font-size: 13px; }
+  /* tables: every row a card, column heads a row of sort buttons */
+  omv-datatable { overflow: visible; container-type: normal; border: 0; background: transparent; }
+  omv-datatable > ngx-datatable { min-width: 0 !important; }
+  omv-datatable > .action-toolbar { position: static; width: auto; border: 1px solid var(--or-rule); }
+  omv-datatable > .action-toolbar mat-toolbar { border-bottom: 0; }
+  omv-datatable > .action-toolbar button.mat-mdc-icon-button { width: 44px !important; height: 44px !important; padding: 10px !important; }
+  omv-datatable > .action-toolbar mat-form-field { flex: 1 1 100% !important; width: auto !important; margin: 2px 4px 6px; }
+  ngx-datatable .datatable-grid, ngx-datatable datatable-header, ngx-datatable .datatable-header-inner, ngx-datatable datatable-body, ngx-datatable datatable-selection, ngx-datatable datatable-scroller,
+  ngx-datatable datatable-row-wrapper, ngx-datatable datatable-body-row, ngx-datatable .datatable-row-group { display: block !important; width: 100% !important; height: auto !important; min-width: 0 !important; transform: none !important; }
+  ngx-datatable .datatable-wrapper { width: 100% !important; }
+  ngx-datatable datatable-header { border: 0 !important; overflow-x: auto !important; scrollbar-width: none; margin: 10px 0 2px; }
+  ngx-datatable datatable-header .datatable-row-group { display: flex !important; gap: 6px; width: max-content !important; }
+  ngx-datatable datatable-header .datatable-header-cell { display: inline-flex !important; width: auto !important; min-width: 0 !important; flex: none; height: 36px !important; padding: 0 10px !important; border: 1px solid var(--or-rule); }
+  ngx-datatable datatable-header .datatable-header-cell .resize-handle { display: none !important; }
+  ngx-datatable .datatable-body .datatable-body-row { border: 1px solid var(--or-rule) !important; margin: 8px 0; padding: 6px 0; background: var(--mat-sys-surface-container-lowest); }
+  ngx-datatable .datatable-body .datatable-body-cell { width: 100% !important; min-height: 0 !important; height: auto !important; padding: 5px 12px !important; gap: 12px; align-items: baseline !important; }
+  ngx-datatable .datatable-body .datatable-body-cell::before { content: attr(data-label); flex: 0 0 36%; max-width: 36%; font: 600 11.5px/1.3 var(--or-font, Inter, Roboto, sans-serif); letter-spacing: .08em; text-transform: uppercase; color: var(--or-dim); overflow-wrap: anywhere; }
+  ngx-datatable .datatable-body .datatable-body-cell:first-child { font-size: 17px; font-weight: 600; padding-bottom: 7px !important; }
+  ngx-datatable .datatable-body .datatable-body-cell:first-child::before { display: none; }
+  ngx-datatable .datatable-body .datatable-body-cell-label, ngx-datatable .datatable-body .datatable-body-cell-label > span, ngx-datatable .datatable-body .datatable-body-cell-label > div > span { white-space: normal; overflow-wrap: anywhere; }
+  ngx-datatable .datatable-body .datatable-body-cell-label { flex: 1; }
+  ngx-datatable mat-chip-set .mdc-evolution-chip-set__chips { flex-wrap: wrap !important; }
+  ngx-datatable .datatable-footer { border: 1px solid var(--or-rule) !important; }
+  ngx-datatable .datatable-footer .datatable-footer-inner { position: static; width: auto; height: auto !important; }
+  /* forms */
+  omv-intuition-form-page mat-card-content { padding: 14px 14px 4px !important; }
+  mat-card-actions.mat-mdc-card-actions { padding: 10px 14px 16px !important; }
+  mat-card-actions.mat-mdc-card-actions .mdc-button { flex: 1; height: 46px !important; }
+  mat-card-actions.mat-mdc-card-actions omv-submit-button { flex: 1; display: flex; }
+}
+
+/* ---------- fixes after the first look ---------- */
+omv-top-bar mat-toolbar > #oracle-find-top { width: 250px !important; height: 36px !important; padding: 0 10px !important; flex: none; }
+@media (max-width: 1180px) { omv-top-bar mat-toolbar > #oracle-find-top { width: 40px !important; padding: 0 !important; } }
+omv-breadcrumb nav { display: flex !important; align-items: center !important; flex-wrap: nowrap !important; height: 100%; }
+omv-breadcrumb nav a { display: inline-flex !important; align-items: center; height: 36px; line-height: 1 !important; white-space: nowrap; }
+omv-breadcrumb nav a span { line-height: 1.2; }
+omv-breadcrumb nav > div { height: 36px; }
+omv-breadcrumb nav > div::before { margin: 0 4px; }
+.mat-mdc-chip.mat-mdc-standard-chip .mdc-evolution-chip__action--primary::before, .mat-mdc-chip.mat-mdc-standard-chip .mdc-evolution-chip__cell { border: 0 !important; }
+.mat-mdc-chip.mat-mdc-standard-chip { max-width: 100%; }
+.mat-mdc-chip.mat-mdc-standard-chip .mdc-evolution-chip__text-label { overflow: hidden; text-overflow: ellipsis; }
+ngx-datatable .datatable-footer .datatable-footer-inner { box-sizing: border-box; width: 100% !important; }
+ngx-datatable .datatable-footer .mat-mdc-paginator .mat-mdc-select { font-size: 13px; }
+ngx-datatable .datatable-footer .mat-mdc-paginator .mat-mdc-form-field { --mat-form-field-container-height: 34px; --mat-form-field-container-vertical-padding: 5px; width: 72px !important; }
+ngx-datatable .datatable-footer .mat-mdc-paginator .mdc-notched-outline > * { border-color: var(--or-rule) !important; border-radius: 0 !important; }
+@media (max-width: 700px) {
+  omv-datatable > .action-toolbar mat-toolbar { height: auto !important; min-height: 50px !important; flex-wrap: wrap !important; padding: 2px 4px !important; }
+  omv-datatable > .action-toolbar omv-datatable-actions { display: flex; flex-wrap: wrap; }
+  ngx-datatable .datatable-body .datatable-body-row, ngx-datatable .datatable-footer, omv-datatable > .action-toolbar { box-sizing: border-box; }
+  ngx-datatable datatable-header .datatable-header-cell { align-items: center !important; }
+  ngx-datatable datatable-header .datatable-header-cell > div, ngx-datatable datatable-header .datatable-header-cell .datatable-header-cell-template-wrap { display: inline-flex !important; align-items: center; height: auto !important; line-height: 1 !important; }
+  .omv-navigation-bar { padding-bottom: calc(58px + env(safe-area-inset-bottom)); box-sizing: border-box; }
+  #oracle-navfoot { padding-bottom: 10px; }
+}
+
+/* ---------- second look ---------- */
+omv-intuition-form omv-form-divider .title { font: 600 12.5px/1 var(--or-font, Inter, Roboto, sans-serif) !important; letter-spacing: .14em !important; text-transform: uppercase; color: var(--mat-sys-primary) !important; margin: 0 !important; padding: 0 0 9px !important; }
+omv-intuition-form omv-form-divider .omv-form-divider { margin: 18px 0 4px !important; border-bottom: 1px solid var(--or-rule) !important; }
+omv-intuition-form omv-form-divider mat-divider { display: none !important; }
+@media (max-width: 700px) {
+  omv-datatable > .action-toolbar mat-toolbar > div:has(mat-form-field) { flex: 1 1 0 !important; min-width: 0; width: auto !important; }
+  omv-datatable > .action-toolbar mat-form-field { flex: 1 1 auto !important; width: 100% !important; margin: 2px 0 !important; }
+  omv-datatable > .action-toolbar omv-datatable-actions { flex: 1 1 100%; }
+  omv-datatable > .action-toolbar mat-toolbar > span.omv-flex-1 { display: none; }
+  ngx-datatable .datatable-body .datatable-body-cell-label { min-width: 0; }
+  ngx-datatable mat-chip-set, ngx-datatable mat-chip-set .mdc-evolution-chip-set__chips { max-width: 100%; min-width: 0; }
+  ngx-datatable .mat-mdc-chip.mat-mdc-standard-chip { height: auto !important; min-height: 26px; }
+  ngx-datatable .mat-mdc-chip.mat-mdc-standard-chip .mdc-evolution-chip__text-label { white-space: normal; line-height: 1.3 !important; padding: 4px 0; }
+}
+omv-breadcrumb nav { height: 36px !important; padding: 0 !important; margin: 0 !important; }
+@media (max-width: 700px) { ngx-datatable .datatable-body .datatable-body-cell { box-sizing: border-box; max-width: 100%; } ngx-datatable .datatable-body .datatable-body-row { overflow: hidden; } }
+omv-datatable > .action-toolbar mat-form-field .mat-mdc-form-field-flex { align-items: center !important; height: 100%; }
+omv-datatable > .action-toolbar mat-form-field .mat-mdc-form-field-icon-prefix mat-icon { display: block; padding: 0 !important; margin-right: 6px; }
+@media (max-width: 700px) {
+  ngx-datatable .datatable-body .datatable-body-cell:only-child { font-size: 15px; font-weight: 400; padding-bottom: 5px !important; }
+  #oracle-palette .pitem { align-items: center; }
+}
+.omv-dashboard-page-container { margin: 16px 24px !important; padding: 0 !important; }
+@media (max-width: 700px) { .omv-dashboard-page-container { margin: 10px !important; } }
+
+/* ===== colours and type: generated by gen.py, do not edit here ===== */
+/* Graphite (base) */
+html body {
+  --mat-sys-background: #f3f3f4;
+  --mat-sys-on-background: #1a1b1d;
+  --mat-sys-surface: #f3f3f4;
+  --mat-sys-surface-bright: #dadbdd;
+  --mat-sys-surface-dim: #f3f3f4;
+  --mat-sys-surface-container-lowest: #ffffff;
+  --mat-sys-surface-container-low: #ededee;
+  --mat-sys-surface-container: #e8e8ea;
+  --mat-sys-surface-container-high: #e1e2e4;
+  --mat-sys-surface-container-highest: #dadbdd;
+  --mat-sys-surface-variant: #e1e2e4;
+  --mat-sys-surface-tint: #4d5054;
+  --mat-sys-on-surface: #1a1b1d;
+  --mat-sys-on-surface-variant: #45474b;
+  --mat-sys-outline: #74767a;
+  --mat-sys-outline-variant: #c6c7ca;
+  --mat-sys-primary: #4d5054;
+  --mat-sys-on-primary: #ffffff;
+  --mat-sys-primary-container: #dcdde0;
+  --mat-sys-on-primary-container: #2a2c30;
+  --mat-sys-primary-fixed: #dcdde0;
+  --mat-sys-primary-fixed-dim: #4d5054;
+  --mat-sys-on-primary-fixed: #2a2c30;
+  --mat-sys-on-primary-fixed-variant: #2a2c30;
+  --mat-sys-secondary: #45474b;
+  --mat-sys-on-secondary: #f3f3f4;
+  --mat-sys-secondary-container: #dcdde0;
+  --mat-sys-on-secondary-container: #2a2c30;
+  --mat-sys-secondary-fixed: #dcdde0;
+  --mat-sys-secondary-fixed-dim: #45474b;
+  --mat-sys-on-secondary-fixed: #2a2c30;
+  --mat-sys-on-secondary-fixed-variant: #2a2c30;
+  --mat-sys-inverse-surface: #1a1b1d;
+  --mat-sys-inverse-on-surface: #f3f3f4;
+  --mat-sys-inverse-primary: #ffffff;
+  --omv-color-corporate: #4d5054;
+  --omv-color-corporate-dark: #4d5054;
+  --omv-color-corporate-darker: #4d5054;
+}
+html body.omv-dark-theme {
+  --mat-sys-background: #0c0d0e;
+  --mat-sys-on-background: #e4e5e7;
+  --mat-sys-surface: #0c0d0e;
+  --mat-sys-surface-bright: #2a2c31;
+  --mat-sys-surface-dim: #0c0d0e;
+  --mat-sys-surface-container-lowest: #070708;
+  --mat-sys-surface-container-low: #131416;
+  --mat-sys-surface-container: #17181b;
+  --mat-sys-surface-container-high: #202226;
+  --mat-sys-surface-container-highest: #2a2c31;
+  --mat-sys-surface-variant: #202226;
+  --mat-sys-surface-tint: #c9cacd;
+  --mat-sys-on-surface: #e4e5e7;
+  --mat-sys-on-surface-variant: #c3c5c9;
+  --mat-sys-outline: #85888d;
+  --mat-sys-outline-variant: #34363b;
+  --mat-sys-primary: #c9cacd;
+  --mat-sys-on-primary: #1c1d1f;
+  --mat-sys-primary-container: #36383d;
+  --mat-sys-on-primary-container: #e4e5e7;
+  --mat-sys-primary-fixed: #36383d;
+  --mat-sys-primary-fixed-dim: #c9cacd;
+  --mat-sys-on-primary-fixed: #e4e5e7;
+  --mat-sys-on-primary-fixed-variant: #e4e5e7;
+  --mat-sys-secondary: #c3c5c9;
+  --mat-sys-on-secondary: #0c0d0e;
+  --mat-sys-secondary-container: #36383d;
+  --mat-sys-on-secondary-container: #e4e5e7;
+  --mat-sys-secondary-fixed: #36383d;
+  --mat-sys-secondary-fixed-dim: #c3c5c9;
+  --mat-sys-on-secondary-fixed: #e4e5e7;
+  --mat-sys-on-secondary-fixed-variant: #e4e5e7;
+  --mat-sys-inverse-surface: #e4e5e7;
+  --mat-sys-inverse-on-surface: #0c0d0e;
+  --mat-sys-inverse-primary: #1c1d1f;
+  --omv-color-corporate: #c9cacd;
+  --omv-color-corporate-dark: #c9cacd;
+  --omv-color-corporate-darker: #c9cacd;
+}
+html {
+  --orl-bg: #070708; --orl-panel: #131416; --orl-field: #202226; --orl-line: #34363b; --orl-ink: #e4e5e7; --orl-dim: #c3c5c9; --orl-accent: #c9cacd; --orl-on-accent: #1c1d1f;
+}
+/* signal */
+html[data-oracle-theme="signal"] body, html[data-oracle-theme="signal"] body.omv-dark-theme {
+  --mat-sys-background: #05090f;
+  --mat-sys-on-background: #e2f3f9;
+  --mat-sys-surface: #05090f;
+  --mat-sys-surface-bright: #14283a;
+  --mat-sys-surface-dim: #05090f;
+  --mat-sys-surface-container-lowest: #03060a;
+  --mat-sys-surface-container-low: #0a141d;
+  --mat-sys-surface-container: #0c1822;
+  --mat-sys-surface-container-high: #0e1c27;
+  --mat-sys-surface-container-highest: #14283a;
+  --mat-sys-surface-variant: #0e1c27;
+  --mat-sys-surface-tint: #35d6f5;
+  --mat-sys-on-surface: #e2f3f9;
+  --mat-sys-on-surface-variant: #9dbccb;
+  --mat-sys-outline: #5f8ea3;
+  --mat-sys-outline-variant: #1f4050;
+  --mat-sys-primary: #35d6f5;
+  --mat-sys-on-primary: #03161c;
+  --mat-sys-primary-container: #0e2a36;
+  --mat-sys-on-primary-container: #e2f3f9;
+  --mat-sys-primary-fixed: #0e2a36;
+  --mat-sys-primary-fixed-dim: #35d6f5;
+  --mat-sys-on-primary-fixed: #e2f3f9;
+  --mat-sys-on-primary-fixed-variant: #e2f3f9;
+  --mat-sys-secondary: #9dbccb;
+  --mat-sys-on-secondary: #05090f;
+  --mat-sys-secondary-container: #0e2a36;
+  --mat-sys-on-secondary-container: #e2f3f9;
+  --mat-sys-secondary-fixed: #0e2a36;
+  --mat-sys-secondary-fixed-dim: #9dbccb;
+  --mat-sys-on-secondary-fixed: #e2f3f9;
+  --mat-sys-on-secondary-fixed-variant: #e2f3f9;
+  --mat-sys-inverse-surface: #e2f3f9;
+  --mat-sys-inverse-on-surface: #05090f;
+  --mat-sys-inverse-primary: #03161c;
+  --omv-color-corporate: #35d6f5;
+  --omv-color-corporate-dark: #35d6f5;
+  --omv-color-corporate-darker: #35d6f5;
+  --mat-sys-body-large: 400 1.070rem / 1.5rem "Rajdhani", "Bahnschrift", "Segoe UI", system-ui, sans-serif;
+  --mat-sys-body-medium: 400 0.936rem / 1.25rem "Rajdhani", "Bahnschrift", "Segoe UI", system-ui, sans-serif;
+  --mat-sys-body-small: 400 0.802rem / 1rem "Rajdhani", "Bahnschrift", "Segoe UI", system-ui, sans-serif;
+  --mat-sys-display-large: 400 3.811rem / 4rem "Rajdhani", "Bahnschrift", "Segoe UI", system-ui, sans-serif;
+  --mat-sys-display-medium: 400 3.009rem / 3.25rem "Rajdhani", "Bahnschrift", "Segoe UI", system-ui, sans-serif;
+  --mat-sys-display-small: 400 2.408rem / 2.75rem "Rajdhani", "Bahnschrift", "Segoe UI", system-ui, sans-serif;
+  --mat-sys-headline-large: 400 2.140rem / 2.5rem "Rajdhani", "Bahnschrift", "Segoe UI", system-ui, sans-serif;
+  --mat-sys-headline-medium: 400 1.873rem / 2.25rem "Rajdhani", "Bahnschrift", "Segoe UI", system-ui, sans-serif;
+  --mat-sys-headline-small: 400 1.605rem / 2rem "Rajdhani", "Bahnschrift", "Segoe UI", system-ui, sans-serif;
+  --mat-sys-label-large: 500 0.936rem / 1.25rem "Rajdhani", "Bahnschrift", "Segoe UI", system-ui, sans-serif;
+  --mat-sys-label-medium: 500 0.802rem / 1rem "Rajdhani", "Bahnschrift", "Segoe UI", system-ui, sans-serif;
+  --mat-sys-label-small: 500 0.736rem / 1rem "Rajdhani", "Bahnschrift", "Segoe UI", system-ui, sans-serif;
+  --mat-sys-title-large: 400 1.471rem / 1.75rem "Rajdhani", "Bahnschrift", "Segoe UI", system-ui, sans-serif;
+  --mat-sys-title-medium: 500 1.070rem / 1.5rem "Rajdhani", "Bahnschrift", "Segoe UI", system-ui, sans-serif;
+  --mat-sys-title-small: 500 0.936rem / 1.25rem "Rajdhani", "Bahnschrift", "Segoe UI", system-ui, sans-serif;
+  --or-font: "Rajdhani", "Bahnschrift", "Segoe UI", system-ui, sans-serif;
+}
+html[data-oracle-theme="signal"] {
+  --orl-bg: #03060a; --orl-panel: #0a141d; --orl-field: #0e1c27; --orl-line: #1f4050; --orl-ink: #e2f3f9; --orl-dim: #9dbccb; --orl-accent: #35d6f5; --orl-on-accent: #03161c;
+}
+/* blood */
+html[data-oracle-theme="blood"] body, html[data-oracle-theme="blood"] body.omv-dark-theme {
+  --mat-sys-background: #0a0a0b;
+  --mat-sys-on-background: #eceae6;
+  --mat-sys-surface: #0a0a0b;
+  --mat-sys-surface-bright: #222226;
+  --mat-sys-surface-dim: #0a0a0b;
+  --mat-sys-surface-container-lowest: #060607;
+  --mat-sys-surface-container-low: #111113;
+  --mat-sys-surface-container: #141416;
+  --mat-sys-surface-container-high: #19191c;
+  --mat-sys-surface-container-highest: #222226;
+  --mat-sys-surface-variant: #19191c;
+  --mat-sys-surface-tint: #e01b1b;
+  --mat-sys-on-surface: #eceae6;
+  --mat-sys-on-surface-variant: #aaa69f;
+  --mat-sys-outline: #8a867f;
+  --mat-sys-outline-variant: #3b3936;
+  --mat-sys-primary: #e01b1b;
+  --mat-sys-on-primary: #ffffff;
+  --mat-sys-primary-container: #3a0d0d;
+  --mat-sys-on-primary-container: #ffffff;
+  --mat-sys-primary-fixed: #3a0d0d;
+  --mat-sys-primary-fixed-dim: #e01b1b;
+  --mat-sys-on-primary-fixed: #ffffff;
+  --mat-sys-on-primary-fixed-variant: #ffffff;
+  --mat-sys-secondary: #aaa69f;
+  --mat-sys-on-secondary: #0a0a0b;
+  --mat-sys-secondary-container: #3a0d0d;
+  --mat-sys-on-secondary-container: #ffffff;
+  --mat-sys-secondary-fixed: #3a0d0d;
+  --mat-sys-secondary-fixed-dim: #aaa69f;
+  --mat-sys-on-secondary-fixed: #ffffff;
+  --mat-sys-on-secondary-fixed-variant: #ffffff;
+  --mat-sys-inverse-surface: #eceae6;
+  --mat-sys-inverse-on-surface: #0a0a0b;
+  --mat-sys-inverse-primary: #ffffff;
+  --omv-color-corporate: #e01b1b;
+  --omv-color-corporate-dark: #e01b1b;
+  --omv-color-corporate-darker: #e01b1b;
+  --mat-sys-body-large: 400 1.000rem / 1.5rem "Share Tech Mono", "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+  --mat-sys-body-medium: 400 0.875rem / 1.25rem "Share Tech Mono", "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+  --mat-sys-body-small: 400 0.750rem / 1rem "Share Tech Mono", "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+  --mat-sys-display-large: 400 3.562rem / 4rem "Share Tech Mono", "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+  --mat-sys-display-medium: 400 2.812rem / 3.25rem "Share Tech Mono", "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+  --mat-sys-display-small: 400 2.250rem / 2.75rem "Share Tech Mono", "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+  --mat-sys-headline-large: 400 2.000rem / 2.5rem "Share Tech Mono", "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+  --mat-sys-headline-medium: 400 1.750rem / 2.25rem "Share Tech Mono", "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+  --mat-sys-headline-small: 400 1.500rem / 2rem "Share Tech Mono", "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+  --mat-sys-label-large: 500 0.875rem / 1.25rem "Share Tech Mono", "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+  --mat-sys-label-medium: 500 0.750rem / 1rem "Share Tech Mono", "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+  --mat-sys-label-small: 500 0.688rem / 1rem "Share Tech Mono", "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+  --mat-sys-title-large: 400 1.375rem / 1.75rem "Share Tech Mono", "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+  --mat-sys-title-medium: 500 1.000rem / 1.5rem "Share Tech Mono", "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+  --mat-sys-title-small: 500 0.875rem / 1.25rem "Share Tech Mono", "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+  --or-font: "Share Tech Mono", "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+}
+html[data-oracle-theme="blood"] {
+  --orl-bg: #060607; --orl-panel: #111113; --orl-field: #19191c; --orl-line: #3b3936; --orl-ink: #eceae6; --orl-dim: #aaa69f; --orl-accent: #e01b1b; --orl-on-accent: #ffffff;
+}
+/* neo */
+html[data-oracle-theme="neo"] body, html[data-oracle-theme="neo"] body.omv-dark-theme {
+  --mat-sys-background: #0a0a0b;
+  --mat-sys-on-background: #eceae6;
+  --mat-sys-surface: #0a0a0b;
+  --mat-sys-surface-bright: #202024;
+  --mat-sys-surface-dim: #0a0a0b;
+  --mat-sys-surface-container-lowest: #060607;
+  --mat-sys-surface-container-low: #101012;
+  --mat-sys-surface-container: #131315;
+  --mat-sys-surface-container-high: #17171a;
+  --mat-sys-surface-container-highest: #202024;
+  --mat-sys-surface-variant: #17171a;
+  --mat-sys-surface-tint: #14bd36;
+  --mat-sys-on-surface: #eceae6;
+  --mat-sys-on-surface-variant: #a3a09a;
+  --mat-sys-outline: #7f7c76;
+  --mat-sys-outline-variant: #2f2e2c;
+  --mat-sys-primary: #14bd36;
+  --mat-sys-on-primary: #04170b;
+  --mat-sys-primary-container: #0c2a13;
+  --mat-sys-on-primary-container: #eceae6;
+  --mat-sys-primary-fixed: #0c2a13;
+  --mat-sys-primary-fixed-dim: #14bd36;
+  --mat-sys-on-primary-fixed: #eceae6;
+  --mat-sys-on-primary-fixed-variant: #eceae6;
+  --mat-sys-secondary: #a3a09a;
+  --mat-sys-on-secondary: #0a0a0b;
+  --mat-sys-secondary-container: #0c2a13;
+  --mat-sys-on-secondary-container: #eceae6;
+  --mat-sys-secondary-fixed: #0c2a13;
+  --mat-sys-secondary-fixed-dim: #a3a09a;
+  --mat-sys-on-secondary-fixed: #eceae6;
+  --mat-sys-on-secondary-fixed-variant: #eceae6;
+  --mat-sys-inverse-surface: #eceae6;
+  --mat-sys-inverse-on-surface: #0a0a0b;
+  --mat-sys-inverse-primary: #04170b;
+  --omv-color-corporate: #14bd36;
+  --omv-color-corporate-dark: #14bd36;
+  --omv-color-corporate-darker: #14bd36;
+  --mat-sys-body-large: 400 1.000rem / 1.5rem "Share Tech Mono", "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+  --mat-sys-body-medium: 400 0.875rem / 1.25rem "Share Tech Mono", "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+  --mat-sys-body-small: 400 0.750rem / 1rem "Share Tech Mono", "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+  --mat-sys-display-large: 400 3.562rem / 4rem "Share Tech Mono", "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+  --mat-sys-display-medium: 400 2.812rem / 3.25rem "Share Tech Mono", "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+  --mat-sys-display-small: 400 2.250rem / 2.75rem "Share Tech Mono", "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+  --mat-sys-headline-large: 400 2.000rem / 2.5rem "Share Tech Mono", "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+  --mat-sys-headline-medium: 400 1.750rem / 2.25rem "Share Tech Mono", "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+  --mat-sys-headline-small: 400 1.500rem / 2rem "Share Tech Mono", "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+  --mat-sys-label-large: 500 0.875rem / 1.25rem "Share Tech Mono", "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+  --mat-sys-label-medium: 500 0.750rem / 1rem "Share Tech Mono", "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+  --mat-sys-label-small: 500 0.688rem / 1rem "Share Tech Mono", "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+  --mat-sys-title-large: 400 1.375rem / 1.75rem "Share Tech Mono", "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+  --mat-sys-title-medium: 500 1.000rem / 1.5rem "Share Tech Mono", "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+  --mat-sys-title-small: 500 0.875rem / 1.25rem "Share Tech Mono", "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+  --or-font: "Share Tech Mono", "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+}
+html[data-oracle-theme="neo"] {
+  --orl-bg: #060607; --orl-panel: #101012; --orl-field: #17171a; --orl-line: #2f2e2c; --orl-ink: #eceae6; --orl-dim: #a3a09a; --orl-accent: #14bd36; --orl-on-accent: #04170b;
+}
+/* windows */
+html[data-oracle-theme="windows"] body {
+  --mat-sys-background: #ffffff;
+  --mat-sys-on-background: #1b1b1b;
+  --mat-sys-surface: #ffffff;
+  --mat-sys-surface-bright: #dddddd;
+  --mat-sys-surface-dim: #ffffff;
+  --mat-sys-surface-container-lowest: #ffffff;
+  --mat-sys-surface-container-low: #f3f3f3;
+  --mat-sys-surface-container: #eeeeee;
+  --mat-sys-surface-container-high: #e9e9e9;
+  --mat-sys-surface-container-highest: #dddddd;
+  --mat-sys-surface-variant: #e9e9e9;
+  --mat-sys-surface-tint: #005fb8;
+  --mat-sys-on-surface: #1b1b1b;
+  --mat-sys-on-surface-variant: #505050;
+  --mat-sys-outline: #6e6e6e;
+  --mat-sys-outline-variant: #cfcfcf;
+  --mat-sys-primary: #005fb8;
+  --mat-sys-on-primary: #ffffff;
+  --mat-sys-primary-container: #cce4f7;
+  --mat-sys-on-primary-container: #1b1b1b;
+  --mat-sys-primary-fixed: #cce4f7;
+  --mat-sys-primary-fixed-dim: #005fb8;
+  --mat-sys-on-primary-fixed: #1b1b1b;
+  --mat-sys-on-primary-fixed-variant: #1b1b1b;
+  --mat-sys-secondary: #505050;
+  --mat-sys-on-secondary: #ffffff;
+  --mat-sys-secondary-container: #cce4f7;
+  --mat-sys-on-secondary-container: #1b1b1b;
+  --mat-sys-secondary-fixed: #cce4f7;
+  --mat-sys-secondary-fixed-dim: #505050;
+  --mat-sys-on-secondary-fixed: #1b1b1b;
+  --mat-sys-on-secondary-fixed-variant: #1b1b1b;
+  --mat-sys-inverse-surface: #1b1b1b;
+  --mat-sys-inverse-on-surface: #ffffff;
+  --mat-sys-inverse-primary: #ffffff;
+  --omv-color-corporate: #005fb8;
+  --omv-color-corporate-dark: #005fb8;
+  --omv-color-corporate-darker: #005fb8;
+  --mat-sys-body-large: 400 1.000rem / 1.5rem "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --mat-sys-body-medium: 400 0.875rem / 1.25rem "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --mat-sys-body-small: 400 0.750rem / 1rem "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --mat-sys-display-large: 400 3.562rem / 4rem "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --mat-sys-display-medium: 400 2.812rem / 3.25rem "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --mat-sys-display-small: 400 2.250rem / 2.75rem "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --mat-sys-headline-large: 400 2.000rem / 2.5rem "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --mat-sys-headline-medium: 400 1.750rem / 2.25rem "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --mat-sys-headline-small: 400 1.500rem / 2rem "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --mat-sys-label-large: 500 0.875rem / 1.25rem "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --mat-sys-label-medium: 500 0.750rem / 1rem "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --mat-sys-label-small: 500 0.688rem / 1rem "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --mat-sys-title-large: 400 1.375rem / 1.75rem "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --mat-sys-title-medium: 500 1.000rem / 1.5rem "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --mat-sys-title-small: 500 0.875rem / 1.25rem "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --or-font: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+}
+html[data-oracle-theme="windows"] body.omv-dark-theme {
+  --mat-sys-background: #191919;
+  --mat-sys-on-background: #ffffff;
+  --mat-sys-surface: #191919;
+  --mat-sys-surface-bright: #3a3a3a;
+  --mat-sys-surface-dim: #191919;
+  --mat-sys-surface-container-lowest: #141414;
+  --mat-sys-surface-container-low: #202020;
+  --mat-sys-surface-container: #242424;
+  --mat-sys-surface-container-high: #2d2d2d;
+  --mat-sys-surface-container-highest: #3a3a3a;
+  --mat-sys-surface-variant: #2d2d2d;
+  --mat-sys-surface-tint: #60cdff;
+  --mat-sys-on-surface: #ffffff;
+  --mat-sys-on-surface-variant: #c8c8c8;
+  --mat-sys-outline: #8a8a8a;
+  --mat-sys-outline-variant: #454545;
+  --mat-sys-primary: #60cdff;
+  --mat-sys-on-primary: #00131f;
+  --mat-sys-primary-container: #1f4257;
+  --mat-sys-on-primary-container: #ffffff;
+  --mat-sys-primary-fixed: #1f4257;
+  --mat-sys-primary-fixed-dim: #60cdff;
+  --mat-sys-on-primary-fixed: #ffffff;
+  --mat-sys-on-primary-fixed-variant: #ffffff;
+  --mat-sys-secondary: #c8c8c8;
+  --mat-sys-on-secondary: #191919;
+  --mat-sys-secondary-container: #1f4257;
+  --mat-sys-on-secondary-container: #ffffff;
+  --mat-sys-secondary-fixed: #1f4257;
+  --mat-sys-secondary-fixed-dim: #c8c8c8;
+  --mat-sys-on-secondary-fixed: #ffffff;
+  --mat-sys-on-secondary-fixed-variant: #ffffff;
+  --mat-sys-inverse-surface: #ffffff;
+  --mat-sys-inverse-on-surface: #191919;
+  --mat-sys-inverse-primary: #00131f;
+  --omv-color-corporate: #60cdff;
+  --omv-color-corporate-dark: #60cdff;
+  --omv-color-corporate-darker: #60cdff;
+}
+html[data-oracle-theme="windows"] {
+  --orl-bg: #141414; --orl-panel: #202020; --orl-field: #2d2d2d; --orl-line: #454545; --orl-ink: #ffffff; --orl-dim: #c8c8c8; --orl-accent: #60cdff; --orl-on-accent: #00131f;
+}
+/* ubuntu */
+html[data-oracle-theme="ubuntu"] body {
+  --mat-sys-background: #ffffff;
+  --mat-sys-on-background: #242424;
+  --mat-sys-surface: #ffffff;
+  --mat-sys-surface-bright: #dbd8d5;
+  --mat-sys-surface-dim: #ffffff;
+  --mat-sys-surface-container-lowest: #ffffff;
+  --mat-sys-surface-container-low: #f4f3f2;
+  --mat-sys-surface-container: #eeedeb;
+  --mat-sys-surface-container-high: #e8e6e4;
+  --mat-sys-surface-container-highest: #dbd8d5;
+  --mat-sys-surface-variant: #e8e6e4;
+  --mat-sys-surface-tint: #c7410f;
+  --mat-sys-on-surface: #242424;
+  --mat-sys-on-surface-variant: #565656;
+  --mat-sys-outline: #757575;
+  --mat-sys-outline-variant: #c9c6c2;
+  --mat-sys-primary: #c7410f;
+  --mat-sys-on-primary: #ffffff;
+  --mat-sys-primary-container: #fbdccd;
+  --mat-sys-on-primary-container: #242424;
+  --mat-sys-primary-fixed: #fbdccd;
+  --mat-sys-primary-fixed-dim: #c7410f;
+  --mat-sys-on-primary-fixed: #242424;
+  --mat-sys-on-primary-fixed-variant: #242424;
+  --mat-sys-secondary: #565656;
+  --mat-sys-on-secondary: #ffffff;
+  --mat-sys-secondary-container: #fbdccd;
+  --mat-sys-on-secondary-container: #242424;
+  --mat-sys-secondary-fixed: #fbdccd;
+  --mat-sys-secondary-fixed-dim: #565656;
+  --mat-sys-on-secondary-fixed: #242424;
+  --mat-sys-on-secondary-fixed-variant: #242424;
+  --mat-sys-inverse-surface: #242424;
+  --mat-sys-inverse-on-surface: #ffffff;
+  --mat-sys-inverse-primary: #ffffff;
+  --omv-color-corporate: #c7410f;
+  --omv-color-corporate-dark: #c7410f;
+  --omv-color-corporate-darker: #c7410f;
+  --mat-sys-body-large: 400 1.000rem / 1.5rem "Ubuntu", "Noto Sans", system-ui, sans-serif;
+  --mat-sys-body-medium: 400 0.875rem / 1.25rem "Ubuntu", "Noto Sans", system-ui, sans-serif;
+  --mat-sys-body-small: 400 0.750rem / 1rem "Ubuntu", "Noto Sans", system-ui, sans-serif;
+  --mat-sys-display-large: 400 3.562rem / 4rem "Ubuntu", "Noto Sans", system-ui, sans-serif;
+  --mat-sys-display-medium: 400 2.812rem / 3.25rem "Ubuntu", "Noto Sans", system-ui, sans-serif;
+  --mat-sys-display-small: 400 2.250rem / 2.75rem "Ubuntu", "Noto Sans", system-ui, sans-serif;
+  --mat-sys-headline-large: 400 2.000rem / 2.5rem "Ubuntu", "Noto Sans", system-ui, sans-serif;
+  --mat-sys-headline-medium: 400 1.750rem / 2.25rem "Ubuntu", "Noto Sans", system-ui, sans-serif;
+  --mat-sys-headline-small: 400 1.500rem / 2rem "Ubuntu", "Noto Sans", system-ui, sans-serif;
+  --mat-sys-label-large: 500 0.875rem / 1.25rem "Ubuntu", "Noto Sans", system-ui, sans-serif;
+  --mat-sys-label-medium: 500 0.750rem / 1rem "Ubuntu", "Noto Sans", system-ui, sans-serif;
+  --mat-sys-label-small: 500 0.688rem / 1rem "Ubuntu", "Noto Sans", system-ui, sans-serif;
+  --mat-sys-title-large: 400 1.375rem / 1.75rem "Ubuntu", "Noto Sans", system-ui, sans-serif;
+  --mat-sys-title-medium: 500 1.000rem / 1.5rem "Ubuntu", "Noto Sans", system-ui, sans-serif;
+  --mat-sys-title-small: 500 0.875rem / 1.25rem "Ubuntu", "Noto Sans", system-ui, sans-serif;
+  --or-font: "Ubuntu", "Noto Sans", system-ui, sans-serif;
+}
+html[data-oracle-theme="ubuntu"] body.omv-dark-theme {
+  --mat-sys-background: #1d1d1d;
+  --mat-sys-on-background: #f7f7f7;
+  --mat-sys-surface: #1d1d1d;
+  --mat-sys-surface-bright: #414141;
+  --mat-sys-surface-dim: #1d1d1d;
+  --mat-sys-surface-container-lowest: #141414;
+  --mat-sys-surface-container-low: #272727;
+  --mat-sys-surface-container: #2b2b2b;
+  --mat-sys-surface-container-high: #333333;
+  --mat-sys-surface-container-highest: #414141;
+  --mat-sys-surface-variant: #333333;
+  --mat-sys-surface-tint: #ff8a5c;
+  --mat-sys-on-surface: #f7f7f7;
+  --mat-sys-on-surface-variant: #c4c4c4;
+  --mat-sys-outline: #8f8f8f;
+  --mat-sys-outline-variant: #4d4d4d;
+  --mat-sys-primary: #ff8a5c;
+  --mat-sys-on-primary: #2a0d00;
+  --mat-sys-primary-container: #5a2a18;
+  --mat-sys-on-primary-container: #ffffff;
+  --mat-sys-primary-fixed: #5a2a18;
+  --mat-sys-primary-fixed-dim: #ff8a5c;
+  --mat-sys-on-primary-fixed: #ffffff;
+  --mat-sys-on-primary-fixed-variant: #ffffff;
+  --mat-sys-secondary: #c4c4c4;
+  --mat-sys-on-secondary: #1d1d1d;
+  --mat-sys-secondary-container: #5a2a18;
+  --mat-sys-on-secondary-container: #ffffff;
+  --mat-sys-secondary-fixed: #5a2a18;
+  --mat-sys-secondary-fixed-dim: #c4c4c4;
+  --mat-sys-on-secondary-fixed: #ffffff;
+  --mat-sys-on-secondary-fixed-variant: #ffffff;
+  --mat-sys-inverse-surface: #f7f7f7;
+  --mat-sys-inverse-on-surface: #1d1d1d;
+  --mat-sys-inverse-primary: #2a0d00;
+  --omv-color-corporate: #ff8a5c;
+  --omv-color-corporate-dark: #ff8a5c;
+  --omv-color-corporate-darker: #ff8a5c;
+}
+html[data-oracle-theme="ubuntu"] {
+  --orl-bg: #141414; --orl-panel: #272727; --orl-field: #333333; --orl-line: #4d4d4d; --orl-ink: #f7f7f7; --orl-dim: #c4c4c4; --orl-accent: #ff8a5c; --orl-on-accent: #2a0d00;
+}
+/* mac */
+html[data-oracle-theme="mac"] body {
+  --mat-sys-background: #ffffff;
+  --mat-sys-on-background: #1d1d1f;
+  --mat-sys-surface: #ffffff;
+  --mat-sys-surface-bright: #d2d2d4;
+  --mat-sys-surface-dim: #ffffff;
+  --mat-sys-surface-container-lowest: #ffffff;
+  --mat-sys-surface-container-low: #ececec;
+  --mat-sys-surface-container: #e6e6e7;
+  --mat-sys-surface-container-high: #dfdfe0;
+  --mat-sys-surface-container-highest: #d2d2d4;
+  --mat-sys-surface-variant: #dfdfe0;
+  --mat-sys-surface-tint: #0064d8;
+  --mat-sys-on-surface: #1d1d1f;
+  --mat-sys-on-surface-variant: #515156;
+  --mat-sys-outline: #6e6e73;
+  --mat-sys-outline-variant: #c6c6c8;
+  --mat-sys-primary: #0064d8;
+  --mat-sys-on-primary: #ffffff;
+  --mat-sys-primary-container: #d6e7fb;
+  --mat-sys-on-primary-container: #1d1d1f;
+  --mat-sys-primary-fixed: #d6e7fb;
+  --mat-sys-primary-fixed-dim: #0064d8;
+  --mat-sys-on-primary-fixed: #1d1d1f;
+  --mat-sys-on-primary-fixed-variant: #1d1d1f;
+  --mat-sys-secondary: #515156;
+  --mat-sys-on-secondary: #ffffff;
+  --mat-sys-secondary-container: #d6e7fb;
+  --mat-sys-on-secondary-container: #1d1d1f;
+  --mat-sys-secondary-fixed: #d6e7fb;
+  --mat-sys-secondary-fixed-dim: #515156;
+  --mat-sys-on-secondary-fixed: #1d1d1f;
+  --mat-sys-on-secondary-fixed-variant: #1d1d1f;
+  --mat-sys-inverse-surface: #1d1d1f;
+  --mat-sys-inverse-on-surface: #ffffff;
+  --mat-sys-inverse-primary: #ffffff;
+  --omv-color-corporate: #0064d8;
+  --omv-color-corporate-dark: #0064d8;
+  --omv-color-corporate-darker: #0064d8;
+  --mat-sys-body-large: 400 1.000rem / 1.5rem -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
+  --mat-sys-body-medium: 400 0.875rem / 1.25rem -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
+  --mat-sys-body-small: 400 0.750rem / 1rem -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
+  --mat-sys-display-large: 400 3.562rem / 4rem -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
+  --mat-sys-display-medium: 400 2.812rem / 3.25rem -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
+  --mat-sys-display-small: 400 2.250rem / 2.75rem -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
+  --mat-sys-headline-large: 400 2.000rem / 2.5rem -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
+  --mat-sys-headline-medium: 400 1.750rem / 2.25rem -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
+  --mat-sys-headline-small: 400 1.500rem / 2rem -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
+  --mat-sys-label-large: 500 0.875rem / 1.25rem -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
+  --mat-sys-label-medium: 500 0.750rem / 1rem -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
+  --mat-sys-label-small: 500 0.688rem / 1rem -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
+  --mat-sys-title-large: 400 1.375rem / 1.75rem -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
+  --mat-sys-title-medium: 500 1.000rem / 1.5rem -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
+  --mat-sys-title-small: 500 0.875rem / 1.25rem -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
+  --or-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
+}
+html[data-oracle-theme="mac"] body.omv-dark-theme {
+  --mat-sys-background: #1e1e1e;
+  --mat-sys-on-background: #f5f5f7;
+  --mat-sys-surface: #1e1e1e;
+  --mat-sys-surface-bright: #454548;
+  --mat-sys-surface-dim: #1e1e1e;
+  --mat-sys-surface-container-lowest: #161616;
+  --mat-sys-surface-container-low: #2a2a2c;
+  --mat-sys-surface-container: #2e2e30;
+  --mat-sys-surface-container-high: #363638;
+  --mat-sys-surface-container-highest: #454548;
+  --mat-sys-surface-variant: #363638;
+  --mat-sys-surface-tint: #4da3ff;
+  --mat-sys-on-surface: #f5f5f7;
+  --mat-sys-on-surface-variant: #c2c2c7;
+  --mat-sys-outline: #8e8e93;
+  --mat-sys-outline-variant: #4a4a4d;
+  --mat-sys-primary: #4da3ff;
+  --mat-sys-on-primary: #00152e;
+  --mat-sys-primary-container: #123a66;
+  --mat-sys-on-primary-container: #ffffff;
+  --mat-sys-primary-fixed: #123a66;
+  --mat-sys-primary-fixed-dim: #4da3ff;
+  --mat-sys-on-primary-fixed: #ffffff;
+  --mat-sys-on-primary-fixed-variant: #ffffff;
+  --mat-sys-secondary: #c2c2c7;
+  --mat-sys-on-secondary: #1e1e1e;
+  --mat-sys-secondary-container: #123a66;
+  --mat-sys-on-secondary-container: #ffffff;
+  --mat-sys-secondary-fixed: #123a66;
+  --mat-sys-secondary-fixed-dim: #c2c2c7;
+  --mat-sys-on-secondary-fixed: #ffffff;
+  --mat-sys-on-secondary-fixed-variant: #ffffff;
+  --mat-sys-inverse-surface: #f5f5f7;
+  --mat-sys-inverse-on-surface: #1e1e1e;
+  --mat-sys-inverse-primary: #00152e;
+  --omv-color-corporate: #4da3ff;
+  --omv-color-corporate-dark: #4da3ff;
+  --omv-color-corporate-darker: #4da3ff;
+}
+html[data-oracle-theme="mac"] {
+  --orl-bg: #161616; --orl-panel: #2a2a2c; --orl-field: #363638; --orl-line: #4a4a4d; --orl-ink: #f5f5f7; --orl-dim: #c2c2c7; --orl-accent: #4da3ff; --orl-on-accent: #00152e;
+}

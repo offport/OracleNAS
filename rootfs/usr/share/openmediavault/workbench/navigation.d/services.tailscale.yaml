@@ -1,0 +1,7 @@
+version: "1.0"
+type: navigation-item
+data:
+  path: "services.tailscale"
+  text: _("Tailscale")
+  icon: "mdi:lan-connect"
+  url: "/services/tailscale"

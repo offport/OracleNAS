@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 48" role="img" aria-label="NAS mark">
+<defs><mask id="ink" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="48">
+<!-- belt strap -->
+<rect x="2" y="20.5" width="116" height="7" fill="#fff"/>
+<!-- pouches, left and right (cut clear of the strap by a dark outline) -->
+<g id="p">
+<polygon points="9,13.5 12.5,10 27.5,10 31,13.5 31,36.5 27.5,40 12.5,40 9,36.5" fill="#fff" stroke="#000" stroke-width="3" paint-order="stroke"/>
+<rect x="8" y="17.6" width="24" height="1.9" fill="#000"/>
+<rect x="18.2" y="21.6" width="3.6" height="5.6" fill="#000"/>
+</g>
+<g transform="translate(120 0) scale(-1 1)">
+<polygon points="9,13.5 12.5,10 27.5,10 31,13.5 31,36.5 27.5,40 12.5,40 9,36.5" fill="#fff" stroke="#000" stroke-width="3" paint-order="stroke"/>
+<rect x="8" y="17.6" width="24" height="1.9" fill="#000"/>
+<rect x="18.2" y="21.6" width="3.6" height="5.6" fill="#000"/>
+</g>
+<!-- the buckle is a three-bay NAS -->
+<polygon points="41,7.5 45.5,3 74.5,3 79,7.5 79,40.5 74.5,45 45.5,45 41,40.5" fill="#fff" stroke="#000" stroke-width="3.4" paint-order="stroke"/>
+<g fill="#000"><rect x="46" y="8.4" width="28" height="8.6"/><rect x="46" y="19.7" width="28" height="8.6"/><rect x="46" y="31" width="28" height="8.6"/></g>
+<g fill="#fff">
+<rect x="49" y="11.9" width="13" height="1.6"/><rect x="49" y="23.2" width="13" height="1.6"/><rect x="49" y="34.5" width="13" height="1.6"/>
+<circle cx="69.6" cy="12.7" r="1.7"/><circle cx="69.6" cy="24" r="1.7"/><circle cx="69.6" cy="35.3" r="1.7"/>
+</g>
+</mask></defs>
+<rect width="120" height="48" fill="#c9cacd" mask="url(#ink)"/>
+</svg>

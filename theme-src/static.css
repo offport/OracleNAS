@@ -1,0 +1,447 @@
+/* oracle look for the openmediavault web interface. Loaded on top of the stock stylesheet;
+   no stock file is changed. Remove the nginx include to get the stock look back. */
+
+/* ---------- name and logo ---------- */
+.omv-navigation-bar mat-toolbar.header .logo {
+  -webkit-mask-image: url(/oracle-theme/logo.svg) !important; mask-image: url(/oracle-theme/logo.svg) !important;
+  -webkit-mask-size: auto 30px !important; mask-size: auto 30px !important;
+  background-color: #c9cacd !important; width: 80px !important; flex: none;
+}
+html:not(.oracle-dark) .omv-navigation-bar mat-toolbar.header .logo { background-color: #55585c !important; }
+.omv-navigation-bar mat-toolbar.header { gap: 12px; }
+.omv-navigation-bar mat-toolbar.header::after {
+  content: var(--oracle-name, "NAS"); font: 600 15px/1 var(--or-font, Inter, Roboto, sans-serif); letter-spacing: .22em;
+  text-transform: uppercase; color: var(--mat-sys-on-surface); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+/* any other place the stock logo is drawn (about page, dialogs) */
+img.logo, omv-about-page .logo, .logo:not(mat-toolbar .logo) { content: url(/oracle-theme/logo.svg) !important; max-height: 72px; }
+/* the top bar loses its blue line */
+mat-toolbar.omv-top-bar, omv-top-bar mat-toolbar { border-bottom: 1px solid var(--mat-sys-outline-variant) !important; box-shadow: none !important; }
+omv-top-bar .hostname { letter-spacing: .04em; color: var(--mat-sys-on-surface-variant); }
+
+/* ---------- login and the other full-screen pages: no photo ---------- */
+omv-background-image-layout .background { background-image: none !important; background-color: var(--orl-bg, #070708) !important; }
+omv-login-page omv-green-rain canvas { visibility: hidden; }
+#oracle-rain { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+omv-login-page .omv-position-absolute, omv-login-page .content { z-index: 1; position: relative; }
+omv-login-page .omv-position-absolute { position: absolute; }
+omv-login-page mat-toolbar .logo { display: none !important; }
+omv-login-page mat-toolbar { background: transparent !important; }
+omv-login-page mat-card {
+  width: min(340px, calc(100vw - 32px)); border-radius: 6px !important; box-shadow: none !important;
+  background: color-mix(in srgb, var(--orl-panel, #131416) 93%, transparent) !important; border: 1px solid var(--orl-line, #34363b) !important; color: var(--orl-ink, #e4e5e7) !important;
+  padding: 148px 12px 10px !important; position: relative;
+  --mat-sys-on-surface: var(--orl-ink, #e4e5e7); --mat-sys-on-surface-variant: var(--orl-dim, #b9bbbf); --mat-sys-primary: var(--orl-ink, #c9cacd); --mat-sys-on-primary: var(--orl-on-accent, #1c1d1f);
+  --mat-sys-surface-variant: var(--orl-field, #1b1d20); --mat-sys-outline: var(--orl-dim, #85888d); --mat-sys-surface-container-highest: var(--orl-field, #1b1d20);
+}
+omv-login-page mat-card::before {
+  content: ""; position: absolute; top: 30px; left: 0; right: 0; height: 60px;
+  background: url(/oracle-theme/logo.svg) center / contain no-repeat;
+}
+omv-login-page mat-card mat-card-content::before {
+  content: var(--oracle-name, "NAS"); position: absolute; top: 106px; left: 0; right: 0; text-align: center;
+  font: 600 15px/1 Inter, Roboto, sans-serif; letter-spacing: .34em; text-indent: .34em; text-transform: uppercase; color: var(--orl-ink, #c9cacd);
+}
+omv-login-page mat-card button[type=submit], omv-login-page mat-card .mat-mdc-unelevated-button, omv-login-page mat-card .mdc-button {
+  border-radius: 4px !important; background: var(--orl-accent, #c9cacd) !important; color: var(--orl-on-accent, #1c1d1f) !important; min-width: 100%; letter-spacing: .08em;
+}
+omv-login-page mat-card omv-intuition-form-page-buttons, omv-login-page mat-card mat-card-actions { padding-left: 16px; padding-right: 16px; }
+
+/* ---------- calmer shapes ---------- */
+mat-card.mat-mdc-card { border-radius: 8px !important; box-shadow: none !important; border: 1px solid var(--mat-sys-outline-variant); }
+.omv-navigation-bar .mat-mdc-list-item { border-radius: 6px !important; }
+/* the page shown while the interface loads */
+.boot-loader { background: #0c0d0e !important; }
+html[data-oracle-theme] .boot-loader { background: var(--orl-bg, #0c0d0e) !important; }
+.boot-loader > * { visibility: hidden; }
+.boot-loader::after { content: ""; width: 150px; height: 60px; background: url(/oracle-theme/logo.svg) center / contain no-repeat; visibility: visible; position: absolute; animation: oracle-pulse 1.6s ease-in-out infinite; }
+@keyframes oracle-pulse { 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .boot-loader::after { animation: none; } }
+
+/* ---------- no donate button (About page and the welcome dialog) ---------- */
+form[action*="paypal.com"], input[src*="donate.gif"], img[src*="donate.gif"] { display: none !important; }
+
+/* ---------- About page: the project, not the product (text is added by theme.js) ---------- */
+omv-about-page.oracle-about-on > .omv-about-page { display: none !important; }
+#oracle-about { margin: 16px; padding: 28px 32px 30px; max-width: 980px; border: 1px solid var(--mat-sys-outline-variant); border-radius: 8px; background: var(--mat-sys-surface-container-low); color: var(--mat-sys-on-surface); }
+#oracle-about .mark { width: 150px; height: 60px; background-color: var(--mat-sys-on-surface-variant); -webkit-mask: url(/oracle-theme/logo.svg) left center / contain no-repeat; mask: url(/oracle-theme/logo.svg) left center / contain no-repeat; }
+#oracle-about h1 { font: 600 20px/1.2 Inter, Roboto, sans-serif; letter-spacing: .22em; text-transform: uppercase; margin: 16px 0 4px; }
+#oracle-about .lead { color: var(--mat-sys-on-surface-variant); margin: 0 0 22px; max-width: 720px; }
+#oracle-about .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 26px 40px; }
+#oracle-about h2 { font: 600 12px/1 Inter, Roboto, sans-serif; letter-spacing: .18em; text-transform: uppercase; color: var(--mat-sys-on-surface-variant); margin: 0 0 10px; padding-bottom: 8px; border-bottom: 1px solid var(--mat-sys-outline-variant); }
+#oracle-about dl { margin: 0; display: grid; grid-template-columns: 118px 1fr; gap: 7px 14px; font-size: 14px; line-height: 1.45; }
+#oracle-about dt { color: var(--mat-sys-on-surface-variant); }
+#oracle-about dd { margin: 0; }
+#oracle-about .fine { margin: 24px 0 0; font-size: 12px; color: var(--mat-sys-outline); }
+
+/* ---------- theme chooser in the top bar, shared fonts ---------- */
+@font-face { font-family: "Rajdhani"; src: url(/fmx-fonts/rajdhani-500.woff2) format("woff2"); font-weight: 400 500; font-display: swap; }
+@font-face { font-family: "Rajdhani"; src: url(/fmx-fonts/rajdhani-600.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Rajdhani"; src: url(/fmx-fonts/rajdhani-700.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Share Tech Mono"; src: url(/fmx-fonts/share-tech-mono.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+#oracle-theme-sel {
+  font: 500 13px/1 var(--or-font, Inter, Roboto, sans-serif); color: var(--mat-sys-on-surface); background: var(--mat-sys-surface-container-high);
+  border: 1px solid var(--mat-sys-outline-variant); border-radius: 4px; height: 32px; padding: 0 6px; margin-right: 12px; max-width: 120px; cursor: pointer;
+}
+#oracle-theme-sel:focus-visible { outline: 2px solid var(--mat-sys-primary); outline-offset: 1px; }
+#oracle-theme-sel option { background: var(--mat-sys-surface-container-high); color: var(--mat-sys-on-surface); }
+html[data-oracle-theme] body { font-family: var(--or-font, inherit); }
+html:is([data-oracle-theme=blood], [data-oracle-theme=neo]) :is(mat-card.mat-mdc-card, .omv-navigation-bar .mat-mdc-list-item, #oracle-about, #oracle-theme-sel, omv-login-page mat-card) { border-radius: 0 !important; }
+/* the logo follows the theme's text colour, the top line its accent */
+html[data-oracle-theme] .omv-navigation-bar mat-toolbar.header .logo { background-color: var(--mat-sys-on-surface) !important; }
+omv-login-page mat-card::before { background: var(--orl-ink, #c9cacd) !important; -webkit-mask: url(/oracle-theme/logo.svg) center / contain no-repeat; mask: url(/oracle-theme/logo.svg) center / contain no-repeat; }
+.boot-loader::after { background: var(--orl-ink, #c9cacd) !important; -webkit-mask: url(/oracle-theme/logo.svg) center / contain no-repeat; mask: url(/oracle-theme/logo.svg) center / contain no-repeat; }
+
+/* ================= second pass (2026-12-16): square boxes, Computer-style panels and metrics ================= */
+html, body {
+  --mat-sys-corner-extra-small: 0px; --mat-sys-corner-extra-small-top: 0px; --mat-sys-corner-small: 0px; --mat-sys-corner-medium: 0px;
+  --mat-sys-corner-large: 0px; --mat-sys-corner-large-top: 0px; --mat-sys-corner-large-start: 0px; --mat-sys-corner-large-end: 0px;
+  --mat-sys-corner-extra-large: 0px; --mat-sys-corner-extra-large-top: 0px;
+}
+mat-card.mat-mdc-card, .omv-rounded, .mdc-button, .mat-mdc-button-base:not(.mat-mdc-icon-button):not(.mat-mdc-fab):not(.mat-mdc-mini-fab),
+.mat-mdc-form-field .mdc-text-field, .mat-mdc-menu-panel, .mat-mdc-dialog-surface, .mat-mdc-select-panel, .mat-mdc-autocomplete-panel,
+.mdc-snackbar__surface, .mat-mdc-tooltip-surface, .mat-mdc-chip, .mdc-evolution-chip, .mat-mdc-standard-chip, .omv-navigation-bar .mat-mdc-list-item,
+.omv-progress-bar, .omv-progress-bar-fill, #oracle-about, #oracle-theme-sel, omv-login-page mat-card, omv-login-page mat-card button,
+.mat-mdc-button-persistent-ripple, .mat-mdc-focus-indicator::before, .mdc-list-item::before, .datatable-body-row, .mat-mdc-paginator .mat-mdc-select-trigger {
+  border-radius: 0 !important;
+}
+.mat-mdc-button-base:not(.mat-mdc-icon-button) .mat-mdc-button-persistent-ripple, .mat-mdc-button-base:not(.mat-mdc-icon-button) .mat-ripple { border-radius: 0 !important; }
+
+/* login: no icons inside the fields */
+omv-login-page .mat-mdc-form-field-icon-prefix, omv-login-page .mat-mdc-form-field-icon-suffix { display: none !important; }
+omv-login-page .mat-mdc-text-field-wrapper { padding-left: 14px !important; padding-right: 14px !important; }
+
+/* panels: a thin header strip with the name, like the Computer project */
+omv-dashboard-widget mat-card.mat-mdc-card { background: var(--mat-sys-surface-container-low) !important; }
+omv-dashboard-widget mat-card-header {
+  padding: 0 12px !important; min-height: 32px; height: 32px; align-items: center; border-bottom: 1px solid var(--mat-sys-outline-variant);
+}
+omv-dashboard-widget mat-card-title, #oracle-metrics .pname {
+  font: 600 12.5px/1 var(--or-font, Inter, Roboto, sans-serif) !important; letter-spacing: .14em !important; text-transform: uppercase;
+  color: var(--mat-sys-primary) !important; margin: 0 !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+omv-dashboard-widget mat-card-content { padding: 12px 14px !important; }
+omv-dashboard-widget mat-card-content:first-child { padding-top: 12px !important; }
+/* tiles: outlined, with a status edge, not filled blocks */
+omv-dashboard-widget-grid .widget-content .item {
+  background: transparent !important; color: var(--mat-sys-on-surface) !important; text-align: left !important;
+  border: 1px solid var(--mat-sys-outline-variant); border-left: 3px solid var(--mat-sys-outline); padding: 7px 10px !important; font-size: 13px;
+}
+omv-dashboard-widget-grid .widget-content .item[class*="success"] { border-left-color: var(--mat-sys-primary) !important; }
+omv-dashboard-widget-grid .widget-content .item[class*="error"], omv-dashboard-widget-grid .widget-content .item[class*="danger"] { border-left-color: #ff6b6b; }
+omv-dashboard-widget-grid .widget-content .item[class*="warning"] { border-left-color: #ffb648; }
+omv-dashboard-widget-grid .widget-content .item .content { text-align: left; }
+omv-dashboard-widget .omv-grid-cell-title { font-weight: 500 !important; font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--mat-sys-on-surface-variant); }
+omv-dashboard-widget-filesystems-status .item { border-left: 0 !important; padding-left: 0 !important; }
+omv-dashboard-widget .omv-progress-bar { height: 10px !important; background: var(--mat-sys-surface-container-high) !important; border: 1px solid var(--mat-sys-outline-variant); }
+omv-dashboard-widget .omv-progress-bar-text { display: none !important; }
+omv-dashboard-widget .omv-progress-bar-fill { background: var(--mat-sys-primary) !important; height: 100% !important; }
+
+/* metrics panel (built by theme.js); the stock dial widgets are hidden only while it is shown */
+html.oracle-metrics-on .widgets-container > div:has(omv-dashboard-widget-chart) { display: none !important; }
+#oracle-metrics { margin: 0 0 12px; border: 1px solid var(--mat-sys-outline-variant); background: var(--mat-sys-surface-container-low); color: var(--mat-sys-on-surface); }
+#oracle-metrics .ph { display: flex; align-items: center; gap: 12px; height: 32px; padding: 0 12px; border-bottom: 1px solid var(--mat-sys-outline-variant); }
+#oracle-metrics .phost { color: var(--mat-sys-on-surface-variant); font: 12px/1 var(--or-mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1; min-width: 0; }
+#oracle-metrics .wmain { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 4px 40px; padding: 12px 14px 14px; }
+#oracle-metrics .grow-row { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
+#oracle-metrics .glab { width: 48px; flex: none; color: var(--mat-sys-on-surface-variant); font: 600 12px/1 var(--or-mono); letter-spacing: .06em; }
+#oracle-metrics .gauge { flex: 1; height: 8px; background: var(--mat-sys-surface-container-high); border: 1px solid var(--mat-sys-outline-variant); }
+#oracle-metrics .gauge i { display: block; height: 100%; width: 0; background: var(--mat-sys-primary); transition: width .4s ease; }
+#oracle-metrics .gauge i.warn { background: #ffb648; } #oracle-metrics .gauge i.crit { background: #ff6b6b; }
+#oracle-metrics .gval { width: 52px; text-align: right; font: 600 14px/1 var(--or-mono); }
+#oracle-metrics .gsub { margin: 3px 0 0 58px; color: var(--mat-sys-on-surface-variant); font: 12px/1.3 var(--or-mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html, body { --or-mono: "Share Tech Mono", "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace; }
+@media (prefers-reduced-motion: reduce) { #oracle-metrics .gauge i { transition: none; } }
+/* the stock history graph is a white picture: turn it dark in the dark looks */
+body.omv-dark-theme omv-dashboard-widget-rrd img, html:is([data-oracle-theme=signal], [data-oracle-theme=blood], [data-oracle-theme=neo]) omv-dashboard-widget-rrd img { filter: invert(.9) hue-rotate(180deg) contrast(.9); }
+omv-dashboard-widget-rrd img { max-width: 100%; height: auto; }
+omv-login-page mat-card button[type=submit], omv-login-page mat-card .mdc-button { width: 100%; height: 44px; }
+
+/* ================= phones (2026-12-16) ================= */
+#oracle-metrics .wmain { grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr)); }
+#oracle-metrics .wmain > div, #oracle-metrics .gauge { min-width: 0; }
+omv-breadcrumb nav { overflow-x: auto; scrollbar-width: none; white-space: nowrap; }
+omv-breadcrumb nav a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 2px; flex: none; }
+@media (max-width: 700px), (pointer: coarse) {
+  #oracle-theme-sel { height: 40px; font-size: 14px; }
+}
+@media (max-width: 700px) {
+  /* top bar: the name of the NAS is in the drawer; keep the bar to buttons that fit */
+  omv-top-bar .hostname, omv-top-bar mat-divider { display: none !important; }
+  omv-top-bar mat-toolbar { padding: 0 6px !important; }
+  #oracle-theme-sel { margin-right: 4px; max-width: 108px; }
+  /* more room for the content */
+  mat-card.omv-m, omv-intuition-datatable-page > mat-card, omv-intuition-form-page > mat-card { margin: 8px !important; }
+  omv-breadcrumb.omv-mx { margin-left: 8px !important; margin-right: 8px !important; }
+  .omv-dashboard-page-container { padding: 0 8px; }
+  #oracle-about { margin: 8px; padding: 20px 16px 22px; }
+  #oracle-about dl { grid-template-columns: 96px 1fr; }
+  /* tables: keep readable column widths and scroll sideways inside the card; tools stay in view and wrap */
+  omv-datatable { display: block; overflow-x: auto; container-type: inline-size; -webkit-overflow-scrolling: touch; }
+  omv-datatable > ngx-datatable { min-width: 720px; }
+  omv-datatable > .action-toolbar, omv-datatable datatable-footer .datatable-footer-inner { position: sticky; left: 0; width: 100cqw; }
+  omv-datatable > .action-toolbar mat-toolbar { flex-wrap: wrap; height: auto !important; min-height: 48px; padding: 4px !important; row-gap: 2px; }
+  omv-datatable > .action-toolbar omv-datatable-actions { flex-wrap: wrap; max-width: 100%; }
+  omv-datatable > .action-toolbar mat-form-field { flex: 1 1 140px; min-width: 0; width: auto !important; }
+  omv-datatable datatable-footer { overflow: visible !important; }
+  omv-datatable datatable-footer .datatable-footer-inner { flex-wrap: wrap; height: auto !important; row-gap: 4px; padding: 6px 4px; }
+  omv-datatable mat-paginator, omv-datatable .mat-mdc-paginator-container { max-width: 100%; flex-wrap: wrap; justify-content: flex-start !important; min-height: 0 !important; padding: 0 !important; }
+  /* dialogs and menus use the screen */
+  .cdk-overlay-pane.mat-mdc-dialog-panel { max-width: calc(100vw - 16px) !important; min-width: min(320px, calc(100vw - 16px)) !important; }
+  .mat-mdc-menu-panel { max-width: calc(100vw - 16px) !important; }
+  omv-login-page mat-card { padding-top: 136px !important; }
+}
+
+omv-breadcrumb nav a:first-child { min-width: 40px; justify-content: center; }
+@media (max-width: 700px) {
+  omv-datatable > .action-toolbar mat-form-field { flex: 1 1 120px; width: 0 !important; min-width: 120px; }
+  omv-datatable > .action-toolbar mat-toolbar > .omv-flex-1 { display: none; }
+  omv-datatable > .action-toolbar omv-datatable-actions { flex: 1 1 100%; }
+}
+/* Blood: the deep red carries white button text, but as small title text on black it needs to be lighter */
+html[data-oracle-theme=blood] omv-dashboard-widget mat-card-title, html[data-oracle-theme=blood] #oracle-metrics .pname { color: #ff5c5c !important; }
+
+/* ---- dashboard, third pass: one rhythm for every tile ---- */
+#oracle-metrics { container-type: inline-size; }
+#oracle-metrics .wmain { grid-template-columns: 1fr; gap: 10px 36px; }
+@container (min-width: 560px) { #oracle-metrics .wmain { grid-template-columns: repeat(2, 1fr); } }
+@container (min-width: 1000px) { #oracle-metrics .wmain { grid-template-columns: repeat(4, 1fr); gap: 10px 28px; } }
+.widgets-container { column-gap: 12px !important; }
+.widgets-container > div { margin-bottom: 12px !important; break-inside: avoid; }
+omv-dashboard-widget .omv-dashboard-widget-container, omv-dashboard-widget mat-card.mat-mdc-card { margin: 0 !important; }
+omv-dashboard-widget .widget-content { padding: 0 !important; }
+omv-dashboard-widget-rrd img { width: 100%; display: block; }
+/* grid tiles: equal cells that fill the row */
+omv-dashboard-widget-grid .widget-content { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px !important; }
+omv-dashboard-widget-grid .widget-content .item { width: auto !important; margin: 0 !important; font-size: 14px; line-height: 1.5; }
+omv-dashboard-widget-filesystems-status .item-text { font-size: 14px; font-family: var(--or-mono); }
+omv-dashboard-widget-filesystems-status .item-subtext { font-size: 12.5px; color: var(--mat-sys-on-surface-variant); }
+/* label above value, everywhere the same */
+omv-dashboard-widget-system-information .widget-content { gap: 14px 16px !important; }
+omv-dashboard-widget-system-information .omv-h-2l { height: auto !important; min-height: 0 !important; font-size: 14.5px; line-height: 1.4; overflow-wrap: anywhere; }
+omv-dashboard-widget-value .widget-content { align-items: center; gap: 12px; }
+omv-dashboard-widget-value mat-icon { width: 26px !important; height: 26px !important; margin: 0 !important; color: var(--mat-sys-on-surface-variant); }
+omv-dashboard-widget-value mat-icon svg { width: 26px; height: 26px; }
+omv-dashboard-widget-value .omv-font-weight-bold { font-weight: 500 !important; font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--mat-sys-on-surface-variant); line-height: 1.5; }
+omv-dashboard-widget-value .omv-font-weight-bold + div { font-size: 15px; line-height: 1.4; }
+/* tables inside tiles: quiet header, readable rows */
+omv-dashboard-widget-datatable .datatable-header-cell { padding: 10px 10px !important; font-size: 11.5px !important; letter-spacing: .1em; text-transform: uppercase; color: var(--mat-sys-on-surface-variant) !important; }
+omv-dashboard-widget-datatable .datatable-body-cell { padding-left: 10px !important; padding-right: 10px !important; font-size: 14px !important; }
+
+html.oracle-norrd .widgets-container > div:has(omv-dashboard-widget-rrd) { display: none !important; }
+
+/* ---- dashboard, fourth pass: larger type (the owner found the third pass too small) ---- */
+omv-dashboard-widget mat-card-header, #oracle-metrics .ph { min-height: 40px !important; height: 40px !important; padding: 0 14px !important; }
+omv-dashboard-widget mat-card-title, #oracle-metrics .pname { font-size: 14.5px !important; }
+omv-dashboard-widget mat-card-content { padding: 14px 16px !important; }
+#oracle-metrics .phost { font-size: 14px; }
+#oracle-metrics .wmain { padding: 16px 16px 18px; gap: 14px 32px; }
+#oracle-metrics .grow-row { gap: 12px; margin-top: 0; }
+#oracle-metrics .glab { width: 64px; font-size: 14.5px; }
+#oracle-metrics .gauge { height: 14px; }
+#oracle-metrics .gval { width: 56px; font-size: 18px; }
+#oracle-metrics .gsub { margin: 6px 0 0 76px; font-size: 14px; }
+omv-dashboard-widget .omv-grid-cell-title, omv-dashboard-widget-value .omv-font-weight-bold { font-size: 13px !important; }
+omv-dashboard-widget-system-information .omv-h-2l, omv-dashboard-widget-value .omv-font-weight-bold + div { font-size: 17px !important; }
+omv-dashboard-widget-grid .widget-content { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+omv-dashboard-widget-grid .widget-content .item { font-size: 16px; padding: 10px 12px !important; }
+omv-dashboard-widget-filesystems-status .item-text { font-size: 16px; }
+omv-dashboard-widget-filesystems-status .item-subtext { font-size: 14px; }
+omv-dashboard-widget .omv-progress-bar { height: 14px !important; }
+omv-dashboard-widget-datatable .datatable-header-cell { font-size: 13px !important; }
+omv-dashboard-widget-datatable .datatable-body-cell { font-size: 16px !important; }
+omv-dashboard-widget-value mat-icon, omv-dashboard-widget-value mat-icon svg { width: 32px !important; height: 32px !important; }
+@media (max-width: 700px) { #oracle-metrics .glab { width: 58px; } #oracle-metrics .gsub { margin-left: 70px; } }
+omv-dashboard-widget-grid .widget-content .item .content, omv-dashboard-widget-grid .widget-content .item .content * { font-size: 16px !important; line-height: 1.5; }
+omv-dashboard-widget-grid .widget-content .item .content b, omv-dashboard-widget-grid .widget-content .item .content strong { font-weight: 600; }
+omv-dashboard-widget-filesystems-status .item-text { font-family: inherit; }
+
+/* ---- dashboard, fifth pass: history charts ---- */
+#oracle-metrics .wrange { display: flex; margin-left: auto; flex: none; }
+#oracle-metrics .wrange button { font: 600 13px/1 var(--or-mono); color: var(--mat-sys-on-surface-variant); background: transparent; border: 1px solid var(--mat-sys-outline-variant); border-left-width: 0; height: 28px; min-width: 46px; padding: 0 10px; cursor: pointer; }
+#oracle-metrics .wrange button:first-child { border-left-width: 1px; }
+#oracle-metrics .wrange button[aria-pressed=true] { background: var(--mat-sys-primary); color: var(--mat-sys-on-primary); border-color: var(--mat-sys-primary); }
+#oracle-metrics .wrange button:focus-visible { outline: 2px solid var(--mat-sys-primary); outline-offset: 2px; }
+#oracle-metrics .wcards { display: grid; grid-template-columns: 1fr; gap: 1px; background: var(--mat-sys-outline-variant); border-bottom: 1px solid var(--mat-sys-outline-variant); }
+@container (min-width: 820px) { #oracle-metrics .wcards { grid-template-columns: repeat(2, 1fr); } }
+#oracle-metrics .wcard { background: var(--mat-sys-surface-container-low); padding: 14px 16px 10px; min-width: 0; }
+#oracle-metrics .whead { display: flex; align-items: baseline; gap: 12px; }
+#oracle-metrics .wname { font: 600 13.5px/1 var(--or-font, Inter, Roboto, sans-serif); letter-spacing: .14em; text-transform: uppercase; color: var(--mat-sys-on-surface-variant); }
+#oracle-metrics .wnow { margin-left: auto; font: 600 26px/1 var(--or-mono); color: var(--mat-sys-on-surface); }
+#oracle-metrics .wsub { margin-top: 6px; min-height: 18px; font: 14px/1.3 var(--or-mono); color: var(--mat-sys-on-surface-variant); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#oracle-metrics .wlegend { display: flex; gap: 18px; margin-top: 6px; font: 13.5px/1 var(--or-font, Inter, Roboto, sans-serif); color: var(--mat-sys-on-surface); }
+#oracle-metrics .wkey { display: inline-flex; align-items: center; gap: 8px; }
+#oracle-metrics .wline { display: inline-block; width: 22px; height: 0; border-top: 2px solid var(--mat-sys-primary); }
+#oracle-metrics .wline.s1 { border-top: 2px dashed var(--mat-sys-on-surface-variant); }
+#oracle-metrics .wplot { position: relative; margin-top: 8px; }
+#oracle-metrics .wplot svg { display: block; width: 100%; touch-action: pan-y; }
+#oracle-metrics .wgrid { stroke: var(--mat-sys-outline-variant); stroke-width: 1; }
+#oracle-metrics .wax { fill: var(--mat-sys-on-surface-variant); font: 12.5px var(--or-mono); }
+#oracle-metrics .wser { fill: none; stroke: var(--mat-sys-primary); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+#oracle-metrics .wser.s1 { stroke: var(--mat-sys-on-surface-variant); stroke-dasharray: 5 4; }
+#oracle-metrics .warea { fill: var(--mat-sys-primary); opacity: .12; stroke: none; }
+#oracle-metrics .wdot { fill: var(--mat-sys-primary); stroke: var(--mat-sys-surface-container-low); stroke-width: 2; }
+#oracle-metrics .wdot.s1 { fill: var(--mat-sys-on-surface-variant); }
+#oracle-metrics .wcross { stroke: var(--mat-sys-on-surface-variant); stroke-width: 1; }
+#oracle-metrics .wtip { display: none; position: absolute; top: 4px; pointer-events: none; background: var(--mat-sys-surface-container-high); border: 1px solid var(--mat-sys-outline); color: var(--mat-sys-on-surface); padding: 6px 9px; font: 13.5px/1.45 var(--or-mono); white-space: nowrap; z-index: 2; }
+#oracle-metrics .wtip b { display: block; font-weight: 600; color: var(--mat-sys-on-surface-variant); }
+#oracle-metrics .wtip span { display: block; }
+#oracle-metrics .wmain { grid-template-columns: 1fr !important; }
+@container (min-width: 820px) { #oracle-metrics .wmain { grid-template-columns: repeat(2, 1fr) !important; } }
+@media (max-width: 700px) { #oracle-metrics .ph { height: auto !important; flex-wrap: wrap; padding: 8px 12px !important; row-gap: 8px; } #oracle-metrics .phost { flex-basis: 60%; } #oracle-metrics .wrange button { height: 40px; min-width: 52px; } #oracle-metrics .wnow { font-size: 22px; } }
+
+/* ---- dashboard: the three record panels (administrators only) ---- */
+#oracle-logs { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 0 0 12px; container-type: inline-size; }
+/* one panel per row (user, 2026-12-16): each record list gets the full width */
+#oracle-logs .lpanel { min-width: 0; border: 1px solid var(--mat-sys-outline-variant); background: var(--mat-sys-surface-container-low); color: var(--mat-sys-on-surface); display: flex; flex-direction: column; }
+#oracle-logs .ph { display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 8px 0 14px; border-bottom: 1px solid var(--mat-sys-outline-variant); flex: none; }
+#oracle-logs .pname { font: 600 14.5px/1 var(--or-font, Inter, Roboto, sans-serif); letter-spacing: .14em; text-transform: uppercase; color: var(--mat-sys-primary); white-space: nowrap; }
+html[data-oracle-theme=blood] #oracle-logs .pname { color: #ff5c5c; }
+#oracle-logs .lcount { flex: 1; min-width: 0; color: var(--mat-sys-on-surface-variant); font: 13.5px/1 var(--or-mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#oracle-logs .lexport { flex: none; height: 28px; padding: 0 10px; font: 600 13px/1 var(--or-mono); color: var(--mat-sys-on-surface); background: transparent; border: 1px solid var(--mat-sys-outline-variant); cursor: pointer; }
+#oracle-logs .lexport:hover { background: var(--mat-sys-surface-container-high); }
+#oracle-logs .lexport:focus-visible, #oracle-logs .lscroll:focus-visible { outline: 2px solid var(--mat-sys-primary); outline-offset: -2px; }
+#oracle-logs .lscroll { height: 380px; overflow: auto; overscroll-behavior: contain; }
+#oracle-logs table { border-collapse: collapse; width: max-content; min-width: 100%; font: 14px/1.35 var(--or-font, Inter, Roboto, sans-serif); }
+#oracle-logs th { position: sticky; top: 0; z-index: 1; text-align: left; white-space: nowrap; padding: 8px 12px; background: var(--mat-sys-surface-container); color: var(--mat-sys-on-surface-variant); font-weight: 500; font-size: 12.5px; letter-spacing: .1em; text-transform: uppercase; border-bottom: 1px solid var(--mat-sys-outline-variant); }
+#oracle-logs td { white-space: nowrap; padding: 7px 12px; border-bottom: 1px solid var(--mat-sys-outline-variant); max-width: 640px; overflow: hidden; text-overflow: ellipsis; }
+#oracle-logs td:first-child { font-family: var(--or-mono); font-size: 13.5px; color: var(--mat-sys-on-surface-variant); }
+#oracle-logs tr.bad td { color: #ff7b72; }
+html:not(.oracle-dark) #oracle-logs tr.bad td { color: #b3261e; }
+@media (max-width: 700px) { #oracle-logs .lscroll { height: 320px; } #oracle-logs .lexport { height: 40px; } }
+
+/* ---- dashboard: services, connections, storage and security (administrators only, added 2026-12-17) ---- */
+#oracle-status { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 0 0 12px; container-type: inline-size; --ors-warn: #ffb648; --ors-bad: #ff7b72; }
+html:not(.oracle-dark):not([data-oracle-theme=signal]):not([data-oracle-theme=blood]):not([data-oracle-theme=neo]) #oracle-status { --ors-warn: #8a5a00; --ors-bad: #b3261e; }
+html[data-oracle-theme=blood] #oracle-status { --ors-warn: #ffd166; --ors-bad: #ffd166; }
+html.oracle-status-on [data-oracle-hidden] { display: none !important; }
+#oracle-status .spanel { min-width: 0; border: 1px solid var(--mat-sys-outline-variant); background: var(--mat-sys-surface-container-low); color: var(--mat-sys-on-surface); }
+#oracle-status .ph { display: flex; align-items: center; gap: 12px; min-height: 40px; padding: 0 8px 0 14px; border-bottom: 1px solid var(--mat-sys-outline-variant); }
+#oracle-status .pname { font: 600 14.5px/1 var(--or-font, Inter, Roboto, sans-serif); letter-spacing: .14em; text-transform: uppercase; color: var(--mat-sys-primary); white-space: nowrap; }
+html[data-oracle-theme=blood] #oracle-status .pname { color: #ff5c5c; }
+#oracle-status .pnote { flex: 1; min-width: 0; color: var(--mat-sys-on-surface-variant); font: 13.5px/1.2 var(--or-mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#oracle-status .pnote.att { color: var(--ors-warn); }
+#oracle-status .box { min-width: 0; border: 1px solid var(--mat-sys-outline-variant); background: var(--mat-sys-surface-container); }
+#oracle-status .bhead { display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px; border-bottom: 1px solid var(--mat-sys-outline-variant); font: 600 13px/1.2 var(--or-font, Inter, Roboto, sans-serif); letter-spacing: .1em; text-transform: uppercase; color: var(--mat-sys-on-surface-variant); }
+#oracle-status .none { padding: 12px; font: 14px/1.4 var(--or-font, Inter, Roboto, sans-serif); color: var(--mat-sys-on-surface-variant); }
+/* services */
+#oracle-status .sgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr)); gap: 12px; padding: 12px; }
+#oracle-status .scard { padding: 12px 14px; }
+#oracle-status .scard.down { border-color: var(--ors-bad); }
+#oracle-status .stop { display: flex; align-items: baseline; gap: 10px; }
+#oracle-status .sname { min-width: 0; font: 600 15px/1.2 var(--or-font, Inter, Roboto, sans-serif); letter-spacing: .08em; text-transform: uppercase; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#oracle-status .sstate { margin-left: auto; flex: none; font: 600 13px/1 var(--or-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--mat-sys-primary); }
+html[data-oracle-theme=blood] #oracle-status .sstate { color: #ff5c5c; }
+#oracle-status .scard.down .sstate { color: var(--ors-bad); }
+#oracle-status .swhat { margin-top: 4px; font: 13.5px/1.35 var(--or-font, Inter, Roboto, sans-serif); color: var(--mat-sys-on-surface-variant); }
+#oracle-status .sdetail { margin-top: 10px; min-height: 20px; font: 15px/1.35 var(--or-font, Inter, Roboto, sans-serif); }
+#oracle-status .sfacts { margin-top: 4px; font: 13.5px/1.35 var(--or-mono); color: var(--mat-sys-on-surface-variant); }
+#oracle-status .sstrip { display: flex; gap: 2px; height: 12px; margin-top: 12px; }
+#oracle-status .sstrip i { flex: 1; min-width: 0; background: var(--mat-sys-surface-container-highest); }
+#oracle-status .sstrip i.u { background: var(--mat-sys-primary); }
+#oracle-status .sstrip i.d { background: var(--ors-bad); }
+#oracle-status .sfoot { display: flex; justify-content: space-between; gap: 10px; margin-top: 6px; font: 13px/1 var(--or-mono); color: var(--mat-sys-on-surface-variant); }
+#oracle-status .soff { padding: 0 14px 12px; font: 13.5px/1.3 var(--or-mono); color: var(--mat-sys-on-surface-variant); }
+/* connected now */
+#oracle-status .cgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: 12px; padding: 12px; align-items: start; }
+#oracle-status .crow { padding: 9px 12px; border-bottom: 1px solid var(--mat-sys-outline-variant); }
+#oracle-status .crow:last-child { border-bottom: 0; }
+#oracle-status .c1 { display: flex; gap: 10px; align-items: baseline; font: 15px/1.3 var(--or-font, Inter, Roboto, sans-serif); }
+#oracle-status .cwho { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+#oracle-status .cwhen { margin-left: auto; flex: none; font: 13.5px/1.2 var(--or-mono); color: var(--mat-sys-on-surface-variant); }
+#oracle-status .cwhen.on { color: var(--mat-sys-primary); font-weight: 600; }
+html[data-oracle-theme=blood] #oracle-status .cwhen.on { color: #ff5c5c; }
+#oracle-status .crow.off .cwho { color: var(--mat-sys-on-surface-variant); font-weight: 400; }
+#oracle-status .c2 { margin-top: 3px; font: 13.5px/1.4 var(--or-mono); color: var(--mat-sys-on-surface-variant); overflow-wrap: anywhere; }
+/* network information */
+#oracle-status .kv { display: grid; grid-template-columns: minmax(96px, 128px) minmax(0, 1fr); gap: 2px 12px; padding: 8px 12px; border-bottom: 1px solid var(--mat-sys-outline-variant); align-items: baseline; }
+#oracle-status .kv:last-child { border-bottom: 0; }
+#oracle-status .kk { font: 14px/1.35 var(--or-font, Inter, Roboto, sans-serif); color: var(--mat-sys-on-surface-variant); }
+#oracle-status .kvv { font: 14.5px/1.4 var(--or-mono); overflow-wrap: anywhere; user-select: all; }
+#oracle-status .kvv.big { font-size: 18px; font-weight: 600; }
+#oracle-status .kvv.warn { color: var(--ors-warn); }
+#oracle-keep { display: flex; align-items: center; gap: 10px; margin: 2px 0 0; padding: 8px 0; min-height: 44px; cursor: pointer; font: 15px/1.3 var(--or-font, Inter, Roboto, sans-serif); color: var(--mat-sys-on-surface); }
+#oracle-keep input { width: 20px; height: 20px; margin: 0; flex: none; border-radius: 0; accent-color: var(--mat-sys-primary); cursor: pointer; }
+#oracle-keep-hint { margin: 0 0 4px 30px; font: 13px/1.4 var(--or-font, Inter, Roboto, sans-serif); color: var(--mat-sys-on-surface-variant); }
+#oracle-resume { position: fixed; inset: 0; z-index: 3000; display: flex; align-items: center; justify-content: center; background: var(--mat-sys-background); color: var(--mat-sys-on-surface); font: 600 17px/1.3 var(--or-font, Inter, Roboto, sans-serif); letter-spacing: .04em; }
+#oracle-status .kvv.cps { user-select: text; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+#oracle-status .cpt { color: var(--mat-sys-on-surface-variant); }
+#oracle-status .cp { font: inherit; color: var(--mat-sys-on-surface); background: transparent; border: 1px solid var(--mat-sys-outline-variant); border-radius: 0; padding: 3px 8px; margin: 0; cursor: pointer; text-align: left; overflow-wrap: anywhere; }
+#oracle-status .cp:hover, #oracle-status .cp:focus-visible { border-color: var(--mat-sys-primary); outline: 0; }
+#oracle-status .cp::after { content: "  copy"; color: var(--mat-sys-on-surface-variant); }
+#oracle-status .cp.done { border-color: var(--mat-sys-primary); }
+#oracle-status .cp.done::after { content: "  copied"; color: var(--mat-sys-primary); }
+#oracle-status .cp.fail::after { content: "  not copied"; color: var(--ors-warn); }
+@media (max-width: 700px) { #oracle-status .cp { padding: 8px 10px; } }
+@media (max-width: 700px) { #oracle-status .kv { grid-template-columns: 1fr; } }
+/* storage */
+#oracle-status .stwrap { display: grid; grid-template-columns: 1fr; gap: 12px; padding: 12px; align-items: start; }
+@container (min-width: 900px) { #oracle-status .stwrap { grid-template-columns: 1.15fr 1fr; } }
+#oracle-status .wcard { background: var(--mat-sys-surface-container); border: 1px solid var(--mat-sys-outline-variant); }
+#oracle-status .shrow { padding: 11px 12px; border-bottom: 1px solid var(--mat-sys-outline-variant); }
+#oracle-status .shrow:last-child { border-bottom: 0; }
+#oracle-status .shline { display: flex; align-items: center; gap: 12px; }
+#oracle-status .shname { width: 132px; flex: none; font: 600 14.5px/1.2 var(--or-font, Inter, Roboto, sans-serif); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#oracle-status .gauge { flex: 1; min-width: 0; height: 14px; background: var(--mat-sys-surface-container-high); border: 1px solid var(--mat-sys-outline-variant); }
+#oracle-status .gauge i { display: block; height: 100%; width: 0; background: var(--mat-sys-primary); }
+#oracle-status .shval { width: 84px; flex: none; text-align: right; font: 600 15px/1 var(--or-mono); }
+#oracle-status .shsub { margin: 6px 0 0 144px; font: 13.5px/1.3 var(--or-mono); color: var(--mat-sys-on-surface-variant); }
+/* security */
+#oracle-status .secwrap { display: grid; grid-template-columns: 1fr; gap: 12px; padding: 12px; align-items: start; }
+@container (min-width: 1000px) { #oracle-status .secwrap { grid-template-columns: 1.1fr 1fr; } }
+#oracle-status .secside { display: grid; gap: 12px; min-width: 0; }
+#oracle-status .chk { display: grid; grid-template-columns: 12px minmax(110px, 200px) minmax(0, 1fr); gap: 3px 12px; padding: 10px 12px; border-bottom: 1px solid var(--mat-sys-outline-variant); }
+#oracle-status .chk:last-child { border-bottom: 0; }
+#oracle-status .chk .mark { width: 10px; height: 10px; margin-top: 5px; box-sizing: border-box; background: var(--mat-sys-primary); }
+#oracle-status .chk.info .mark { background: transparent; border: 2px solid var(--mat-sys-on-surface-variant); }
+#oracle-status .chk.warn .mark { background: var(--ors-warn); }
+#oracle-status .chk.bad .mark { background: var(--ors-bad); }
+#oracle-status .clab { font: 600 14.5px/1.35 var(--or-font, Inter, Roboto, sans-serif); }
+#oracle-status .cval { font: 15px/1.35 var(--or-font, Inter, Roboto, sans-serif); min-width: 0; overflow-wrap: anywhere; }
+#oracle-status .chk.warn .cval { color: var(--ors-warn); } #oracle-status .chk.bad .cval { color: var(--ors-bad); }
+#oracle-status .cnote { grid-column: 3; font: 13.5px/1.4 var(--or-mono); color: var(--mat-sys-on-surface-variant); min-width: 0; overflow-wrap: anywhere; }
+#oracle-status .dbars { display: flex; gap: 8px; height: 132px; padding: 12px; }
+#oracle-status .dbar { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; }
+#oracle-status .dn { font: 600 14px/1 var(--or-mono); }
+#oracle-status .dcol { flex: 1; width: 100%; display: flex; align-items: flex-end; margin: 6px 0; background: var(--mat-sys-surface-container-high); border: 1px solid var(--mat-sys-outline-variant); box-sizing: border-box; }
+#oracle-status .dcol i { display: block; width: 100%; background: var(--ors-bad); }
+#oracle-status .dl { font: 13px/1 var(--or-mono); color: var(--mat-sys-on-surface-variant); white-space: nowrap; }
+#oracle-status .srcscroll { max-height: 264px; overflow: auto; overscroll-behavior: contain; }
+#oracle-status .srcscroll:focus-visible { outline: 2px solid var(--mat-sys-primary); outline-offset: -2px; }
+#oracle-status table { border-collapse: collapse; width: max-content; min-width: 100%; font: 14px/1.35 var(--or-font, Inter, Roboto, sans-serif); }
+#oracle-status th { position: sticky; top: 0; z-index: 1; text-align: left; white-space: nowrap; padding: 8px 12px; background: var(--mat-sys-surface-container-high); color: var(--mat-sys-on-surface-variant); font-weight: 500; font-size: 12.5px; letter-spacing: .1em; text-transform: uppercase; border-bottom: 1px solid var(--mat-sys-outline-variant); }
+#oracle-status td { white-space: nowrap; padding: 7px 12px; border-bottom: 1px solid var(--mat-sys-outline-variant); max-width: 320px; overflow: hidden; text-overflow: ellipsis; }
+#oracle-status tr:last-child td { border-bottom: 0; }
+@media (max-width: 700px) {
+  #oracle-status .ph { flex-wrap: wrap; padding: 8px 12px; row-gap: 8px; } #oracle-status .pnote { white-space: normal; }
+  #oracle-status .wrange button { height: 40px; min-width: 52px; } #oracle-status .wnow { font-size: 22px; }
+  #oracle-status .shname { width: 96px; } #oracle-status .shsub { margin-left: 0; }
+  #oracle-status .chk { grid-template-columns: 12px minmax(0, 1fr); } #oracle-status .cval, #oracle-status .cnote { grid-column: 2; }
+  #oracle-status .dbars { gap: 4px; } #oracle-status .dl { font-size: 12.5px; letter-spacing: -.02em; }
+  #oracle-status [data-p=storage] .pnote { order: 3; flex-basis: 100%; } #oracle-status [data-p=storage] .wrange { margin-left: auto; }
+}
+/* storage chart: the System panel's chart rules */
+#oracle-status .wrange { display: flex; margin-left: auto; flex: none; }
+#oracle-status .wrange button { font: 600 13px/1 var(--or-mono); color: var(--mat-sys-on-surface-variant); background: transparent; border: 1px solid var(--mat-sys-outline-variant); border-left-width: 0; height: 28px; min-width: 46px; padding: 0 10px; cursor: pointer; }
+#oracle-status .wrange button:first-child { border-left-width: 1px; }
+#oracle-status .wrange button[aria-pressed=true] { background: var(--mat-sys-primary); color: var(--mat-sys-on-primary); border-color: var(--mat-sys-primary); }
+#oracle-status .wrange button:focus-visible { outline: 2px solid var(--mat-sys-primary); outline-offset: 2px; }
+#oracle-status .wcard { background: var(--mat-sys-surface-container-low); padding: 14px 16px 10px; min-width: 0; }
+#oracle-status .whead { display: flex; align-items: baseline; gap: 12px; }
+#oracle-status .wname { font: 600 13.5px/1 var(--or-font, Inter, Roboto, sans-serif); letter-spacing: .14em; text-transform: uppercase; color: var(--mat-sys-on-surface-variant); }
+#oracle-status .wnow { margin-left: auto; font: 600 26px/1 var(--or-mono); color: var(--mat-sys-on-surface); }
+#oracle-status .wsub { margin-top: 6px; min-height: 18px; font: 14px/1.3 var(--or-mono); color: var(--mat-sys-on-surface-variant); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#oracle-status .wplot { position: relative; margin-top: 8px; }
+#oracle-status .wplot svg { display: block; width: 100%; touch-action: pan-y; }
+#oracle-status .wgrid { stroke: var(--mat-sys-outline-variant); stroke-width: 1; }
+#oracle-status .wax { fill: var(--mat-sys-on-surface-variant); font: 12.5px var(--or-mono); }
+#oracle-status .wser { fill: none; stroke: var(--mat-sys-primary); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+#oracle-status .wser.s1 { stroke: var(--mat-sys-on-surface-variant); stroke-dasharray: 5 4; }
+#oracle-status .warea { fill: var(--mat-sys-primary); opacity: .12; stroke: none; }
+#oracle-status .wdot { fill: var(--mat-sys-primary); stroke: var(--mat-sys-surface-container-low); stroke-width: 2; }
+#oracle-status .wdot.s1 { fill: var(--mat-sys-on-surface-variant); }
+#oracle-status .wcross { stroke: var(--mat-sys-on-surface-variant); stroke-width: 1; }
+#oracle-status .wtip { display: none; position: absolute; top: 4px; pointer-events: none; background: var(--mat-sys-surface-container-high); border: 1px solid var(--mat-sys-outline); color: var(--mat-sys-on-surface); padding: 6px 9px; font: 13.5px/1.45 var(--or-mono); white-space: nowrap; z-index: 2; }
+#oracle-status .wtip b { display: block; font-weight: 600; color: var(--mat-sys-on-surface-variant); }
+#oracle-status .wtip span { display: block; }
+#oracle-status .wcard { background: var(--mat-sys-surface-container); border: 1px solid var(--mat-sys-outline-variant); }

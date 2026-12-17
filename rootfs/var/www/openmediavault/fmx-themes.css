@@ -1,0 +1,125 @@
+/* Themes of the File Explorer, its viewer and its upload page.
+   The pages keep their own default look; a theme only replaces their colour
+   variables, the typeface and the corner radius. Chosen in the Explorer,
+   kept in localStorage "fmx.theme", set on <html data-fmx-theme="...">.
+   Signal, Blood and NEO come from the Computer project (always dark);
+   Windows, Ubuntu and Mac come from FileDeck (they follow the device's
+   light or dark setting). Fonts: SIL Open Font License, see fmx-fonts/. */
+@font-face { font-family: "Rajdhani"; src: url(fmx-fonts/rajdhani-500.woff2) format("woff2"); font-weight: 400 500; font-display: swap; }
+@font-face { font-family: "Rajdhani"; src: url(fmx-fonts/rajdhani-600.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Rajdhani"; src: url(fmx-fonts/rajdhani-700.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Share Tech Mono"; src: url(fmx-fonts/share-tech-mono.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+
+/* ---------- Computer: Signal, Blood, NEO ---------- */
+:root[data-fmx-theme=signal] {
+  --bg: #05090f; --card: #0a141d; --bar: #0a141d; --text: #e2f3f9; --muted: #9dbccb;
+  --border: #1f4050; --accent: #35d6f5; --on-accent: #03161c; --sel: #0e2a36; --hover: #0e1c27;
+  --ok: #57c26b; --err: #ff6b6b; --warn: #ffb648; --track: #0e1c27; --folder: #35d6f5; --accent-soft: #0e2a36;
+  --fmx-font: "Rajdhani", "Bahnschrift", "Segoe UI", system-ui, sans-serif; --fmx-size: 15.5px; --fmx-r: 2px;
+  color-scheme: dark;
+}
+:root[data-fmx-theme=blood] {
+  --bg: #0a0a0b; --card: #111113; --bar: #111113; --text: #eceae6; --muted: #aaa69f;
+  --border: #3b3936; --accent: #e01b1b; --on-accent: #ffffff; --sel: #3a0d0d; --hover: #19191c;
+  --ok: #57c26b; --err: #ff7b72; --warn: #ffb648; --track: #19191c; --folder: #eceae6; --accent-soft: #3a0d0d;
+  --fmx-font: "Share Tech Mono", "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace; --fmx-size: 14px; --fmx-r: 0px;
+  color-scheme: dark;
+}
+/* the filled main button keeps the project's deeper red, which carries white text */
+:root[data-fmx-theme=blood] button.primary, :root[data-fmx-theme=blood] .btn.primary { background: #c50d0d; border-color: #c50d0d; }
+:root[data-fmx-theme=neo] {
+  --bg: #0a0a0b; --card: #101012; --bar: #101012; --text: #eceae6; --muted: #a3a09a;
+  --border: #2f2e2c; --accent: #14bd36; --on-accent: #04170b; --sel: #0c2a13; --hover: #17171a;
+  --ok: #14bd36; --err: #ff7b72; --warn: #ffb648; --track: #17171a; --folder: #14bd36; --accent-soft: #0c2a13;
+  --fmx-font: "Share Tech Mono", "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace; --fmx-size: 14px; --fmx-r: 0px;
+  color-scheme: dark;
+}
+:root:is([data-fmx-theme=signal], [data-fmx-theme=blood], [data-fmx-theme=neo]) :is(button, a.btn, .list .head, #crumbs a, footer) {
+  letter-spacing: .06em; text-transform: uppercase;
+}
+:root:is([data-fmx-theme=signal], [data-fmx-theme=blood], [data-fmx-theme=neo]) :is(#ctx button, .menu > div button) { text-transform: none; letter-spacing: 0; }
+
+/* ---------- FileDeck: Windows, Mac, Ubuntu (light) ---------- */
+:root[data-fmx-theme=windows] {
+  --bg: #ffffff; --card: #f9f9f9; --bar: #f3f3f3; --text: #1b1b1b; --muted: #616161;
+  --border: #cfcfcf; --accent: #005fb8; --on-accent: #ffffff; --sel: #cce4f7; --hover: #e9e9e9;
+  --ok: #0f7b0f; --err: #c42b1c; --warn: #8a5a00; --track: #e5e5e5; --folder: #dba410; --accent-soft: #cce4f7;
+  --fmx-font: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; --fmx-size: 14px; --fmx-r: 4px;
+  color-scheme: light;
+}
+:root[data-fmx-theme=mac] {
+  --bg: #ffffff; --card: #f6f6f6; --bar: #ececec; --text: #1d1d1f; --muted: #5f5f65;
+  --border: #c6c6c8; --accent: #0064d8; --on-accent: #ffffff; --sel: #0064d8; --hover: #dfdfe0;
+  --ok: #1d7a2f; --err: #d70015; --warn: #b25000; --track: #dfdfe0; --folder: #2a86d6; --accent-soft: #d6e7fb;
+  --fmx-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif; --fmx-size: 14px; --fmx-r: 8px;
+  --fmx-sel-ink: #ffffff;
+  color-scheme: light;
+}
+:root[data-fmx-theme=ubuntu] {
+  --bg: #ffffff; --card: #f4f3f2; --bar: #f4f3f2; --text: #242424; --muted: #666666;
+  --border: #c9c6c2; --accent: #c7410f; --on-accent: #ffffff; --sel: #fbdccd; --hover: #e8e6e4;
+  --ok: #0e8420; --err: #c7162b; --warn: #a86500; --track: #e8e6e4; --folder: #c9521b; --accent-soft: #fbdccd;
+  --fmx-font: "Ubuntu", "Noto Sans", system-ui, sans-serif; --fmx-size: 14.5px; --fmx-r: 6px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-fmx-theme=windows] {
+    --bg: #191919; --card: #2d2d2d; --bar: #202020; --text: #ffffff; --muted: #a8a8a8;
+    --border: #454545; --accent: #60cdff; --on-accent: #00131f; --sel: #1f4257; --hover: #2d2d2d;
+    --ok: #6ccb5f; --err: #ff99a4; --warn: #fce100; --track: #3a3a3a; --folder: #f8d15c; --accent-soft: #1f4257;
+    color-scheme: dark;
+  }
+  :root[data-fmx-theme=mac] {
+    --bg: #1e1e1e; --card: #2a2a2c; --bar: #2a2a2c; --text: #f5f5f7; --muted: #a1a1a6;
+    --border: #4a4a4d; --accent: #4da3ff; --on-accent: #00152e; --sel: #0a5fd1; --hover: #363638;
+    --ok: #5fd07a; --err: #ff6961; --warn: #ffb340; --track: #363638; --folder: #4aa8f2; --accent-soft: #123a66;
+    color-scheme: dark;
+  }
+  :root[data-fmx-theme=ubuntu] {
+    --bg: #1d1d1d; --card: #272727; --bar: #272727; --text: #f7f7f7; --muted: #a3a3a3;
+    --border: #4d4d4d; --accent: #ff8a5c; --on-accent: #2a0d00; --sel: #5a2a18; --hover: #333333;
+    --ok: #62c370; --err: #ff7a85; --warn: #f5b942; --track: #333333; --folder: #e9713a; --accent-soft: #5a2a18;
+    color-scheme: dark;
+  }
+}
+/* Ubuntu: the dark header bar of its file manager, in both modes */
+:root[data-fmx-theme=ubuntu] header {
+  --bar: #2c2c2c; --card: #3d3d3d; --text: #ffffff; --muted: #bdbdbd; --border: #5a5a5a;
+  --hover: #3d3d3d; --sel: #5a2a18; --accent: #ff8a5c; --on-accent: #2a0d00; --err: #ff7a85;
+  background: #2c2c2c; color: #ffffff;
+}
+:root[data-fmx-theme=ubuntu] header button.primary { background: #c7410f; border-color: #c7410f; color: #ffffff; }
+/* Mac: a selected row is a solid blue bar with white text */
+:root[data-fmx-theme=mac] :is(.it.sel, .node.cur),
+:root[data-fmx-theme=mac] :is(.it.sel, .node.cur) :is(a.nm, .muted, .sub, .star, .tw) { color: var(--fmx-sel-ink, #fff); }
+:root[data-fmx-theme=mac] .it.sel a.nm:hover { color: #fff; }
+:root[data-fmx-theme=mac] :is(button.on, #crumbs a:hover, #crumbs a.drop) { color: #fff; }
+
+/* ---------- shape and type shared by all themes ---------- */
+:root body { font-family: var(--fmx-font); font-size: var(--fmx-size, 14px); }
+:root :is(button, a.btn, select, input[type=text], input[type=password], input[type=search], textarea, dialog,
+  .grid .it, .node, #crumbs a, .toast, .menu > div, .ico img) { border-radius: var(--fmx-r); }
+:root :is(#ctx, #uploads) { border-radius: var(--fmx-r) !important; }
+:root .group button { border-radius: 0 !important; }
+:root .group button:first-child { border-radius: var(--fmx-r) 0 0 var(--fmx-r) !important; }
+:root .group button:last-child { border-radius: 0 var(--fmx-r) var(--fmx-r) 0 !important; }
+#themeSel { min-height: 36px; max-width: 130px; }
+/* secondary text on a selected row needs the full text colour to stay readable (all themes, also the default) */
+.it.sel .muted, .it.sel .sub { color: var(--text); }
+
+/* ---------- Graphite: the look of the main interface, used when no other theme is chosen ---------- */
+:root:not([data-fmx-theme]) {
+  --bg: #f3f3f4; --card: #ffffff; --bar: #ededee; --text: #1a1b1d; --muted: #55575b;
+  --border: #c6c7ca; --accent: #3f4246; --on-accent: #ffffff; --sel: #dcdde0; --hover: #e1e2e4;
+  --ok: #1d7a2f; --err: #c42b1c; --warn: #8a5a00; --track: #dadbdd; --folder: #6b6e73; --accent-soft: #dcdde0;
+  --fmx-font: Inter, "Segoe UI", system-ui, -apple-system, sans-serif; --fmx-size: 14.5px; --fmx-r: 0px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-fmx-theme]) {
+    --bg: #0c0d0e; --card: #131416; --bar: #131416; --text: #e4e5e7; --muted: #a9acb1;
+    --border: #34363b; --accent: #c9cacd; --on-accent: #1c1d1f; --sel: #36383d; --hover: #202226;
+    --ok: #57c26b; --err: #ff7b72; --warn: #ffb648; --track: #202226; --folder: #c9cacd; --accent-soft: #2a2c31;
+    color-scheme: dark;
+  }
+}

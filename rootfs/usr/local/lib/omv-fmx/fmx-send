@@ -1,0 +1,178 @@
+#!/usr/bin/php
+<?php
+/**
+ * fmx-send <ticket> <offset> <length>
+ *
+ * Streams what a download ticket of the FileManagerX RPC names to stdout.
+ * Run as root through sudo by the WebGUI user. It accepts nothing but a
+ * ticket id: the ticket (written by omv-engined into a root-only
+ * directory after authorising the request) decides which file is sent
+ * and as which user. A ticket works once.
+ */
+
+const TICKET_DIR = "/run/omv-fmx";
+const TICKET_TTL = 120;
+
+function fail($message, $code = 1)
+{
+    fwrite(STDERR, "fmx-send: " . $message . PHP_EOL);
+    exit($code);
+}
+
+if ($argc !== 4) {
+    fail("usage: fmx-send <ticket> <offset> <length>", 2);
+}
+list(, $id, $offset, $length) = $argv;
+if ((1 !== preg_match('/^[a-f0-9]{32}$/', $id)) ||
+    (1 !== preg_match('/^\d{1,18}$/', $offset)) ||
+    (1 !== preg_match('/^(-1|\d{1,18})$/', $length))) {
+    fail("invalid arguments", 2);
+}
+$dirStat = @lstat(TICKET_DIR);
+if ((false === $dirStat) || (0 !== $dirStat['uid']) ||
+    (($dirStat['mode'] & 0170000) !== 0040000) ||
+    (($dirStat['mode'] & 0077) !== 0)) {
+    fail("ticket directory is not trustworthy", 3);
+}
+$file = TICKET_DIR . "/" . $id . ".json";
+$fileStat = @lstat($file);
+if ((false === $fileStat) || (0 !== $fileStat['uid']) ||
+    (($fileStat['mode'] & 0170000) !== 0100000)) {
+    fail("unknown ticket", 3);
+}
+$raw = @file_get_contents($file);
+@unlink($file);
+$ticket = json_decode(strval($raw), true);
+if (!is_array($ticket) || !isset($ticket['created'], $ticket['mode'],
+    $ticket['uid'], $ticket['gid'], $ticket['user'])) {
+    fail("malformed ticket", 3);
+}
+if ((time() - intval($ticket['created'])) > TICKET_TTL) {
+    fail("expired ticket", 3);
+}
+
+// Send as the user the ticket was issued for.
+if (0 !== intval($ticket['uid'])) {
+    if (!posix_initgroups(strval($ticket['user']), intval($ticket['gid'])) ||
+        !posix_setgid(intval($ticket['gid'])) ||
+        !posix_setuid(intval($ticket['uid'])) ||
+        (posix_geteuid() !== intval($ticket['uid']))) {
+        fail("failed to drop privileges", 4);
+    }
+}
+
+if ($ticket['mode'] === "file") {
+    $in = @fopen(strval($ticket['path']), "rb");
+    if (false === $in) {
+        fail("cannot open the file", 5);
+    }
+    // Must be the very file the ticket was issued for, not something
+    // swapped in at its path afterwards.
+    $stat = fstat($in);
+    if (($stat['dev'] !== $ticket['dev']) || ($stat['ino'] !== $ticket['ino'])
+        || (($stat['mode'] & 0170000) !== 0100000)) {
+        fail("the file changed", 5);
+    }
+    if (0 !== fseek($in, intval($offset))) {
+        fail("cannot seek", 5);
+    }
+    $out = fopen("php://stdout", "wb");
+    $left = intval($length);
+    while (($left !== 0) && !feof($in)) {
+        $want = ($left < 0) ? 1048576 : min(1048576, $left);
+        $buf = fread($in, $want);
+        if ((false === $buf) || ($buf === "")) {
+            break;
+        }
+        $done = 0;
+        $size = strlen($buf);
+        while ($done < $size) {
+            $n = @fwrite($out, ($done === 0) ? $buf : substr($buf, $done));
+            if ((false === $n) || (0 === $n)) {
+                exit(0); // the client went away
+            }
+            $done += $n;
+        }
+        if ($left > 0) {
+            $left -= $size;
+        }
+    }
+    exit(0);
+}
+
+if ($ticket['mode'] === "zip") {
+    // Stored, not deflated: fast on a small CPU, and photos, music and
+    // video do not compress anyway. bsdtar does not follow symlinks.
+    $options = "zip:compression=store";
+    $args = ["-c", "--format", "zip"];
+    $passphrase = strval($ticket['passphrase'] ?? "");
+    if ($passphrase !== "") {
+        // AES-256 (WinZip AE-2); file names stay readable, contents do not.
+        $options .= ",zip:encryption=aes256";
+        $args[] = "--passphrase";
+        $args[] = $passphrase;
+    }
+    array_push($args, "--options", $options, "-f", "-");
+    foreach ((array)$ticket['entries'] as $entry) {
+        $name = strval($entry['name']);
+        if (($name === "") || (false !== strpos($name, "/"))) {
+            fail("malformed ticket", 3);
+        }
+        // Keep bsdtar from reading a name as an option or an @archive.
+        if (($name[0] === "-") || ($name[0] === "@")) {
+            $name = "./" . $name;
+        }
+        $args[] = "-C";
+        $args[] = strval($entry['parent']);
+        $args[] = $name;
+    }
+    $proc = proc_open(array_merge(["/usr/bin/bsdtar"], $args), [
+        0 => ["file", "/dev/null", "r"],
+        1 => ["pipe", "w"],
+        2 => ["file", "/dev/null", "w"]
+    ], $pipes, null, ["PATH" => "/usr/bin:/bin", "LC_ALL" => "C.UTF-8"]);
+    if (!is_resource($proc)) {
+        fail("failed to start bsdtar", 6);
+    }
+    // bsdtar pads its output to a full block with zero bytes, which some
+    // ZIP programs report as a damaged archive. Hold back the tail and
+    // cut it right after the end-of-archive record.
+    $out = fopen("php://stdout", "wb");
+    $put = function ($data) use ($out, $proc) {
+        $done = 0;
+        $size = strlen($data);
+        while ($done < $size) {
+            $n = @fwrite($out, ($done === 0) ? $data : substr($data, $done));
+            if ((false === $n) || (0 === $n)) {
+                @proc_terminate($proc);
+                exit(0); // the client went away
+            }
+            $done += $n;
+        }
+    };
+    $keep = 65536;
+    $tail = "";
+    while (!feof($pipes[1])) {
+        $buf = fread($pipes[1], 1048576);
+        if ((false === $buf) || ($buf === "")) {
+            continue;
+        }
+        $tail .= $buf;
+        if (strlen($tail) > $keep) {
+            $put(substr($tail, 0, strlen($tail) - $keep));
+            $tail = substr($tail, -$keep);
+        }
+    }
+    $eocd = strrpos($tail, "PK\x05\x06");
+    if ((false !== $eocd) && (strlen($tail) >= $eocd + 22)) {
+        $comment = unpack("v", substr($tail, $eocd + 20, 2))[1];
+        if (strlen($tail) >= $eocd + 22 + $comment) {
+            $tail = substr($tail, 0, $eocd + 22 + $comment);
+        }
+    }
+    $put($tail);
+    fclose($pipes[1]);
+    exit((0 === proc_close($proc)) ? 0 : 6);
+}
+
+fail("malformed ticket", 3);

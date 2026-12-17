@@ -1,0 +1,50 @@
+#!/bin/bash
+# Oracle history recorder: one line a minute to a file in memory (/run), copied to disk every 15 minutes.
+# Line: time,cpu(tenths %),memory(tenths %),received bytes/s,sent bytes/s,processor temp(tenths C),disk temp(C),load
+D=/run/oracle-stats; L=$D/log.csv; P=/var/lib/oracle/stats.csv; KEEP=10080
+mkdir -p "$D" /var/lib/oracle
+if [ ! -f "$L" ]; then if [ -f "$P" ]; then cp "$P" "$L"; else : > "$L"; fi; fi
+now=$(date +%s); min=$(( (now / 60) % 60 ))
+read -r _ u n s i w q sq st _ < /proc/stat
+tot=$((u + n + s + i + w + q + sq + st)); idle=$((i + w))
+rx=$(cat /sys/class/net/eth0/statistics/rx_bytes 2>/dev/null || echo 0); tx=$(cat /sys/class/net/eth0/statistics/tx_bytes 2>/dev/null || echo 0)
+cpu=""; rxr=""; txr=""
+if [ -f "$D/prev" ]; then
+  read -r pt ptot pidle prx ptx < "$D/prev"
+  dt=$((now - pt))
+  if [ "$dt" -gt 0 ] && [ "$dt" -lt 600 ] && [ "$tot" -gt "$ptot" ]; then
+    cpu=$(( 1000 * ((tot - ptot) - (idle - pidle)) / (tot - ptot) ))
+    [ "$rx" -ge "$prx" ] && rxr=$(( (rx - prx) / dt )); [ "$tx" -ge "$ptx" ] && txr=$(( (tx - ptx) / dt ))
+  fi
+fi
+echo "$now $tot $idle $rx $tx" > "$D/prev"
+mem=$(awk '/^MemTotal:/{t=$2} /^MemAvailable:/{a=$2} END{ if (t > 0) printf "%d", 1000 * (t - a) / t }' /proc/meminfo)
+soc=""; [ -r /sys/class/thermal/thermal_zone0/temp ] && soc=$(( $(cat /sys/class/thermal/thermal_zone0/temp) / 100 ))
+# disk temperature every 5 minutes; never wakes a sleeping disk
+if [ $((min % 5)) -eq 0 ] || [ ! -f "$D/disktemp" ]; then
+  t=$(smartctl -A -n standby /dev/sda 2>/dev/null | awk '$1 == 194 {print $10; exit}')
+  case "$t" in ''|*[!0-9]*) : > "$D/disktemp" ;; *) echo "$t" > "$D/disktemp" ;; esac
+fi
+disk=$(cat "$D/disktemp" 2>/dev/null)
+load=$(cut -d' ' -f1 /proc/loadavg)
+echo "$now,$cpu,$mem,$rxr,$txr,$soc,$disk,$load" >> "$L"
+if [ "$(wc -l < "$L")" -gt $((KEEP + 200)) ]; then tail -n "$KEEP" "$L" > "$L.new" && mv "$L.new" "$L"; fi
+chmod 644 "$L"
+# service states for the dashboard's 24-hour strips: one line a minute, "unit=letter" per unit
+# (a running, s starting, f failed, i not running), one day kept
+SL=$D/svc.log; SP=/var/lib/oracle/svc.log
+if [ ! -f "$SL" ]; then if [ -f "$SP" ]; then cp "$SP" "$SL"; else : > "$SL"; fi; fi
+UNITS="smbd ssh nginx $(cd /lib/systemd/system 2>/dev/null && ls php*-fpm.service 2>/dev/null | sed 's/\.service$//' | tr '\n' ' ')openmediavault-engined tailscaled chrony avahi-daemon wsdd-server docker containerd monit oracle-stats.timer oracle-storage.timer"
+set -- $UNITS; sline="$now"
+while read -r st; do
+  [ $# -gt 0 ] || break
+  case "$st" in active) c=a ;; activating|reloading) c=s ;; failed) c=f ;; *) c=i ;; esac
+  sline="$sline $1=$c"; shift
+done <<EOT
+$(systemctl is-active $UNITS 2>/dev/null)
+EOT
+echo "$sline" >> "$SL"
+if [ "$(wc -l < "$SL")" -gt 1640 ]; then tail -n 1440 "$SL" > "$SL.new" && mv "$SL.new" "$SL"; fi
+chmod 644 "$SL"
+if [ $((min % 15)) -eq 0 ]; then cp "$L" "$P.new" && mv "$P.new" "$P"; cp "$SL" "$SP.new" && mv "$SP.new" "$SP"; fi
+exit 0

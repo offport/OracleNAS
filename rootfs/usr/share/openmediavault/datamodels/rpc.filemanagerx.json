@@ -1,0 +1,52 @@
+[{
+	"type": "rpc",
+	"id": "rpc.filemanagerx.openticket",
+	"params": {
+		"type": "object",
+		"properties": {
+			"uuid": {
+				"type": "string",
+				"format": "uuidv4",
+				"required": true
+			},
+			"paths": {
+				"type": "string",
+				"required": true
+			},
+			"audit": {
+				"type": "boolean",
+				"required": false
+			},
+			"zip": {
+				"type": "boolean",
+				"required": false
+			},
+			"passphrase": {
+				"type": "string",
+				"maxLength": 128,
+				"required": false
+			}
+		}
+	}
+}, {
+	"type": "rpc",
+	"id": "rpc.filemanagerx.dirsizes",
+	"params": {
+		"type": "object",
+		"properties": {
+			"uuid": {
+				"type": "string",
+				"format": "uuidv4",
+				"required": true
+			},
+			"path": {
+				"type": "string",
+				"required": true
+			},
+			"self": {
+				"type": "boolean",
+				"required": false
+			}
+		}
+	}
+}]

@@ -1,0 +1,80 @@
+#!/usr/bin/python3
+"""Oracle storage recorder (added 2026-12-17, not part of openmediavault).
+Once an hour: size and use of the data volume, and the size of each shared folder and of its trash.
+One JSON line per reading in /var/lib/oracle/storage.jsonl, 100 days kept.
+The folders are measured only when the volume's use changed since the last reading, and once a day."""
+import json, os, subprocess, sys, time
+
+OUT = "/var/lib/oracle/storage.jsonl"
+KEEP = 2400
+
+
+def conf(ident):
+    r = subprocess.run(["omv-confdbadm", "read", ident], capture_output=True, text=True, timeout=120)
+    try:
+        return json.loads(r.stdout)
+    except ValueError:
+        return []
+
+
+def du(path):
+    if not os.path.isdir(path):
+        return 0
+    r = subprocess.run(["nice", "-n", "19", "ionice", "-c", "3", "du", "-sxB1", "--", path],
+                       capture_output=True, text=True, timeout=3 * 3600)
+    try:
+        return int(r.stdout.split()[0])
+    except (ValueError, IndexError):
+        return None
+
+
+def main():
+    mounts = {m.get("uuid"): m.get("dir") for m in conf("conf.system.filesystem.mountpoint")}
+    shares = []
+    for s in conf("conf.system.sharedfolder"):
+        base = mounts.get(s.get("mntentref"))
+        if base and s.get("name"):
+            shares.append((s["name"], os.path.join(base, s.get("reldirpath", "").strip("/")), base))
+    if not shares:
+        return 0
+    size = used = 0
+    for base in sorted({s[2] for s in shares}):
+        v = os.statvfs(base)
+        size += v.f_blocks * v.f_frsize
+        used += (v.f_blocks - v.f_bfree) * v.f_frsize
+    now = int(time.time())
+    lines = []
+    if os.path.exists(OUT):
+        with open(OUT, encoding="utf-8") as f:
+            lines = [x for x in f.read().split("\n") if x.strip()]
+    last = None
+    for x in reversed(lines):
+        try:
+            last = json.loads(x)
+            break
+        except ValueError:
+            continue
+    names = sorted(s[0] for s in shares)
+    same = (last is not None and last.get("used") == used and sorted(last.get("shares", {})) == names
+            and now - int(last.get("full", 0)) < 86400 and "--full" not in sys.argv)
+    if same:
+        rec = {"t": now, "size": size, "used": used, "full": last["full"], "shares": last["shares"]}
+    else:
+        measured = {}
+        for name, path, _ in shares:
+            total = du(path)
+            if total is None:
+                continue
+            measured[name] = [total, du(os.path.join(path, ".recycle")) or 0]
+        rec = {"t": now, "size": size, "used": used, "full": now, "shares": measured}
+    lines.append(json.dumps(rec, separators=(",", ":")))
+    os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    with open(OUT + ".new", "w", encoding="utf-8") as f:
+        f.write("\n".join(lines[-KEEP:]) + "\n")
+    os.chmod(OUT + ".new", 0o644)
+    os.replace(OUT + ".new", OUT)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

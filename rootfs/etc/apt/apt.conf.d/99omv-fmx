@@ -1,0 +1,2 @@
+// Re-point the file manager pages at FileManagerX after package changes.
+DPkg::Post-Invoke { "[ -x /usr/local/lib/omv-fmx/apply.py ] && /usr/local/lib/omv-fmx/apply.py --quiet || true"; };

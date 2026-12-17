@@ -1,0 +1,6 @@
+[Unit]
+Description=Oracle history recorder (one reading)
+[Service]
+Type=oneshot
+ExecStart=/usr/local/lib/oracle/stats-sample
+Nice=10

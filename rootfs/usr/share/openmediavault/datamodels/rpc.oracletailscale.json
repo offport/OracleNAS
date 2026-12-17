@@ -1,0 +1,25 @@
+[{
+	"type": "rpc",
+	"id": "rpc.oracletailscale.setsettings",
+	"params": {
+		"type": "object",
+		"properties": {
+			"enable": { "type": "boolean", "required": true },
+			"hostname": { "type": "string", "maxLength": 63, "required": true },
+			"acceptdns": { "type": "boolean", "required": true },
+			"acceptroutes": { "type": "boolean", "required": true },
+			"exitnode": { "type": "boolean", "required": true },
+			"ssh": { "type": "boolean", "required": true },
+			"allowweb": { "type": "boolean", "required": true },
+			"allowsmb": { "type": "boolean", "required": true },
+			"allowssh": { "type": "boolean", "required": true },
+			"trustedcert": { "type": "boolean", "required": false },
+			"weburl": { "type": "string", "required": false },
+			"state": { "type": "string", "required": false },
+			"ip": { "type": "string", "required": false },
+			"dnsname": { "type": "string", "required": false },
+			"authurl": { "type": "string", "required": false },
+			"version": { "type": "string", "required": false }
+		}
+	}
+}]
